@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-11T00:00:00Z",
+  "title": "Design System: Apache Johnzon",
+  "extensions": {
+    "colorMeta": {
+      "key-blue": {
+        "role": "primary",
+        "displayName": "Key Blue",
+        "canonical": "#7cb8ff",
+        "tonalRamp": [
+          "oklch(25% 0.09 258)",
+          "oklch(35% 0.11 258)",
+          "oklch(45% 0.12 258)",
+          "oklch(55% 0.13 258)",
+          "oklch(65% 0.13 258)",
+          "oklch(76% 0.11 258)",
+          "oklch(86% 0.07 258)",
+          "oklch(94% 0.03 258)"
+        ]
+      },
+      "string-green": {
+        "role": "secondary",
+        "displayName": "String Green",
+        "canonical": "#a3d97d",
+        "tonalRamp": [
+          "oklch(25% 0.07 133)",
+          "oklch(35% 0.09 133)",
+          "oklch(45% 0.11 133)",
+          "oklch(55% 0.12 133)",
+          "oklch(65% 0.13 133)",
+          "oklch(82% 0.13 133)",
+          "oklch(89% 0.09 133)",
+          "oklch(95% 0.04 133)"
+        ]
+      },
+      "number-amber": {
+        "role": "secondary",
+        "displayName": "Number Amber",
+        "canonical": "#e5b567",
+        "tonalRamp": [
+          "oklch(25% 0.06 79)",
+          "oklch(35% 0.08 79)",
+          "oklch(45% 0.10 79)",
+          "oklch(55% 0.11 79)",
+          "oklch(65% 0.12 79)",
+          "oklch(79% 0.11 79)",
+          "oklch(88% 0.07 79)",
+          "oklch(95% 0.03 79)"
+        ]
+      },
+      "keyword-red": {
+        "role": "tertiary",
+        "displayName": "Keyword Red",
+        "canonical": "#f28779",
+        "tonalRamp": [
+          "oklch(25% 0.07 27)",
+          "oklch(35% 0.09 27)",
+          "oklch(45% 0.11 27)",
+          "oklch(55% 0.13 27)",
+          "oklch(65% 0.14 27)",
+          "oklch(74% 0.12 27)",
+          "oklch(85% 0.08 27)",
+          "oklch(94% 0.03 27)"
+        ]
+      },
+      "comment-gray": {
+        "role": "tertiary",
+        "displayName": "Comment Gray",
+        "canonical": "#8a93a2",
+        "tonalRamp": [
+          "oklch(20% 0.01 255)",
+          "oklch(30% 0.012 255)",
+          "oklch(40% 0.014 255)",
+          "oklch(50% 0.016 255)",
+          "oklch(66% 0.016 255)",
+          "oklch(76% 0.014 255)",
+          "oklch(86% 0.01 255)",
+          "oklch(94% 0.006 255)"
+        ]
+      },
+      "punctuation": {
+        "role": "tertiary",
+        "displayName": "Punctuation",
+        "canonical": "#7c8596"
+      },
+      "editor-ground": {
+        "role": "neutral",
+        "displayName": "Editor Ground",
+        "canonical": "#14171d"
+      },
+      "panel-raise": {
+        "role": "neutral",
+        "displayName": "Panel Raise",
+        "canonical": "#1a1e26"
+      },
+      "panel-inset": {
+        "role": "neutral",
+        "displayName": "Panel Inset",
+        "canonical": "#10131a"
+      },
+      "hairline-edge": {
+        "role": "neutral",
+        "displayName": "Hairline Edge",
+        "canonical": "#262c38"
+      },
+      "gutter-gray": {
+        "role": "neutral",
+        "displayName": "Gutter Gray",
+        "canonical": "#566078"
+      },
+      "plain-text": {
+        "role": "neutral",
+        "displayName": "Plain Text",
+        "canonical": "#ccd3dd"
+      },
+      "soft-text": {
+        "role": "neutral",
+        "displayName": "Soft Text",
+        "canonical": "#98a1b0"
+      },
+      "selection-blue": {
+        "role": "neutral",
+        "displayName": "Selection Blue",
+        "canonical": "#2b4a75"
+      },
+      "selection-text": {
+        "role": "neutral",
+        "displayName": "Selection Text",
+        "canonical": "#e8eef7"
+      },
+      "string-hover": {
+        "role": "secondary",
+        "displayName": "String Hover Lift",
+        "canonical": "#bfe89e"
+      },
+      "shadow-ink": {
+        "role": "neutral",
+        "displayName": "Shadow Ink",
+        "canonical": "rgba(0, 0, 0, 0.7)"
+      },
+      "key-hover": {
+        "role": "primary",
+        "displayName": "Key Hover Lift",
+        "canonical": "#9ac7ff"
+      }
+    },
+    "typographyMeta": {
+      "body": {
+        "displayName": "Body (Mono)",
+        "purpose": "Site default voice: nav, structure, labels, tables, everything outside .prose paragraphs."
+      },
+      "prose": {
+        "displayName": "Prose (Literata)",
+        "purpose": "Documentation paragraphs, list bodies, descriptions, notes; max measure 70ch."
+      },
+      "document": {
+        "displayName": "Document Lines",
+        "purpose": "The hero/404 parsed-JSON body; largest running text; line-height 1.85."
+      },
+      "pointer-heading": {
+        "displayName": "Page Heading (h1)",
+        "purpose": "Page h1 and home band headings; plain mono bold."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Table headers and tag text; 0.05em tracking."
+      },
+      "section-key": {
+        "displayName": "Section Heading (h2)",
+        "purpose": "Prose h2 and band headings; plain mono bold, no pseudo-element dressing."
+      }
+    },
+    "shadows": [
+      {
+        "name": "doc-ambient",
+        "value": "0 16px 48px -24px rgba(0, 0, 0, 0.7)",
+        "purpose": "The system's only shadow: the hero document panel. All other depth is inset (darker ground + 1px edge)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "caret-blink",
+        "value": "opacity blink, 1.1s steps(1) infinite",
+        "purpose": "The hero caret after get_started."
+      },
+      {
+        "name": "chip-transition",
+        "value": "background 0.15s ease-out, color 0.15s ease-out",
+        "purpose": "Copy-chip hover and state changes; the only micro-transition."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce) { animation: none; transition: none; scroll-behavior: auto }",
+        "purpose": "Global kill switch; every motion above must survive removal."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "mobile",
+        "value": "700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Copy Chip",
+      "kind": "button",
+      "refersTo": "copy-chip",
+      "description": "Primary site action: copies a Maven dependency snippet, confirming inline in green or failing in red.",
+      "html": "<button class=\"ds-copy-chip\">copy &lt;dependency&gt;</button>",
+      "css": ".ds-copy-chip { font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.72rem; color: var(--num, #e5b567); background: color-mix(in srgb, #e5b567 12%, transparent); border: 1px solid color-mix(in srgb, #e5b567 45%, transparent); border-radius: 4px; padding: 0.1em 0.6em; cursor: pointer; transition: background 0.15s ease-out, color 0.15s ease-out; } .ds-copy-chip:hover { background: color-mix(in srgb, #e5b567 22%, transparent); } .ds-copy-chip:focus-visible { outline: 2px solid #7cb8ff; outline-offset: 2px; border-radius: 2px; }"
+    },
+    {
+      "name": "Copy Chip (copied)",
+      "kind": "button",
+      "refersTo": "copy-chip-done",
+      "description": "Success state for 1.8s after a copy: string green, artifact named.",
+      "html": "<button class=\"ds-copy-chip-done\">copied johnzon-jsonb ✓</button>",
+      "css": ".ds-copy-chip-done { font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.72rem; color: #a3d97d; background: color-mix(in srgb, #a3d97d 12%, transparent); border: 1px solid color-mix(in srgb, #a3d97d 45%, transparent); border-radius: 4px; padding: 0.1em 0.6em; cursor: pointer; }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Plain lowercase nav word in soft text; key blue on hover and for the current page; external links carry a muted ↗.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\">docs</a> <a class=\"ds-nav-link ds-current\" href=\"#\" aria-current=\"page\">download</a> <a class=\"ds-nav-link\" href=\"#\">github<span class=\"x\">↗</span></a></nav>",
+      "css": ".ds-nav { display: flex; gap: 1.75rem; font-family: var(--mono, \"JetBrains Mono\", monospace); font-size: 0.95rem; background: #14171d; padding: 0.85rem 1.5rem; border-bottom: 1px solid #262c38; } .ds-nav-link { color: #98a1b0; text-decoration: none; } .ds-nav-link:hover { color: #7cb8ff; } .ds-nav-link.ds-current { color: #7cb8ff; font-weight: 500; } .ds-nav-link .x { color: #7c8596; margin-left: 0.3em; } .ds-nav-link:focus-visible { outline: 2px solid #7cb8ff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Tag",
+      "kind": "chip",
+      "refersTo": "mod-tag",
+      "description": "Tiny mono status chip: stable/current/maintenance in comment gray, warn variant in keyword red (EOL).",
+      "html": "<span class=\"ds-tag\">stable</span> <span class=\"ds-tag ds-tag-warn\">EOL</span>",
+      "css": ".ds-tag { font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.7rem; color: #8a93a2; border: 1px solid #262c38; border-radius: 3px; padding: 0.05em 0.5em; letter-spacing: 0.04em; } .ds-tag-warn { color: #f28779; border-color: color-mix(in srgb, #f28779 40%, transparent); }"
+    },
+    {
+      "name": "Codebox",
+      "kind": "card",
+      "refersTo": "codebox",
+      "description": "Inset code panel with hairline edge and optional corner copy chip; horizontal scroll inside.",
+      "html": "<div class=\"ds-codebox\"><pre><code><span class=\"pn\">&lt;</span><span class=\"k\">artifactId</span><span class=\"pn\">&gt;</span><span class=\"s\">johnzon-jsonb</span><span class=\"pn\">&lt;/</span><span class=\"k\">artifactId</span><span class=\"pn\">&gt;</span></code></pre></div>",
+      "css": ".ds-codebox { background: #10131a; border: 1px solid #262c38; border-radius: 6px; overflow-x: auto; font-family: var(--mono, 'JetBrains Mono', monospace); } .ds-codebox pre { padding: 1rem 1.25rem; font-size: 0.875rem; line-height: 1.7; color: #ccd3dd; margin: 0; } .ds-codebox .k { color: #7cb8ff; } .ds-codebox .s { color: #a3d97d; } .ds-codebox .pn { color: #7c8596; }"
+    },
+    {
+      "name": "Document Panel",
+      "kind": "custom",
+      "refersTo": "doc-panel",
+      "description": "The signature surface: a line-numbered, syntax-highlighted JSON object with green string links, kept short enough to fit one viewport; carries the system's only shadow.",
+      "html": "<div class=\"ds-doc\"><div class=\"ds-doc-lines\"><span class=\"ln\">1</span><p class=\"dl\"><span class=\"pn\">{</span></p><span class=\"ln\">2</span><p class=\"dl in1\"><span class=\"k\">\"name\"</span><span class=\"pn\">:</span> <span class=\"s\">\"Apache Johnzon\"</span><span class=\"pn\">,</span></p><span class=\"ln\">3</span><p class=\"dl in1\"><span class=\"k\">\"since\"</span><span class=\"pn\">:</span> <span class=\"n\">2014</span> <span class=\"c\">// comment</span></p><span class=\"ln\">4</span><p class=\"dl\"><span class=\"pn\">}</span></p></div></div>",
+      "css": ".ds-doc { background: #10131a; border: 1px solid #262c38; border-radius: 8px; box-shadow: 0 16px 48px -24px rgba(0,0,0,0.7); overflow-x: auto; font-family: var(--mono, 'JetBrains Mono', monospace); } .ds-doc-lines { display: grid; grid-template-columns: 3.5rem 1fr; padding: 1.75rem 1.5rem 1.75rem 0; font-size: 1.05rem; line-height: 1.85; } .ds-doc-lines .ln { text-align: right; padding-right: 1.25rem; user-select: none; color: #566078; font-size: 0.8em; line-height: 2.3; } .ds-doc-lines .dl { margin: 0; white-space: nowrap; color: #ccd3dd; } .ds-doc-lines .dl.in1 { padding-left: 2ch; } .ds-doc-lines .k { color: #7cb8ff; } .ds-doc-lines .s { color: #a3d97d; } .ds-doc-lines .n { color: #e5b567; } .ds-doc-lines .c { color: #8a93a2; font-style: italic; } .ds-doc-lines .pn { color: #7c8596; }"
+    },
+    {
+      "name": "Section Heading",
+      "kind": "custom",
+      "refersTo": "section-heading",
+      "description": "Plain mono bold heading for pages and home bands; no prefixes or punctuation dressing.",
+      "html": "<h2 class=\"ds-h\">Quickstart</h2>",
+      "css": ".ds-h { font-family: var(--mono, \"JetBrains Mono\", monospace); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; color: #ccd3dd; margin: 0; }"
+    },
+    {
+      "name": "Button (CTA)",
+      "kind": "button",
+      "refersTo": "btn",
+      "description": "Solid key-blue call-to-action with dark text; ghost variant with hairline border. Hero pair: Get started / Download.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Get started</a> <a class=\"ds-btn ds-btn-ghost\" href=\"#\">Download</a>",
+      "css": ".ds-btn { display: inline-block; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.95rem; font-weight: 500; color: #10131a; background: #7cb8ff; border: 1px solid #7cb8ff; border-radius: 4px; padding: 0.55rem 1.4rem; text-decoration: none; transition: background 0.15s ease-out; } .ds-btn:hover { background: #9ac7ff; border-color: #9ac7ff; } .ds-btn-ghost { background: none; color: #ccd3dd; border-color: #262c38; } .ds-btn-ghost:hover { background: #1a1e26; border-color: #566078; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Living JSON Document",
+    "overview": "The site lives in a dark editor world: charcoal ground, inset panels with hairline edges, a five-color semantic token palette, JetBrains Mono for structure and Literata for documentation prose. Highlighted JSON appears only where JSON is genuine content — the hero is a line-numbered JSON document describing Johnzon (the product's own material as demo), code blocks are tokenized, and the 404 shows a error object. Chrome is deliberately plain: a normal wordmark (Apache Johnzon), plain lowercase nav words, plain headings, a plain footer. The JSON-costume chrome of the first iteration (nav-as-keys, quoted-key headings, pointer-path headings, footer closing brace) was removed at the user's direction.",
+    "keyCharacteristics": [
+      "JSON as content, never as costume: the hero document, code samples, and the 404 error object speak JSON; nav, title, headings, labels, and footer stay plain.",
+      "Color = grammar inside code surfaces: blue keys, green strings, amber numbers/copyables, red keywords/warnings, gray comments, muted punctuation.",
+      "Editor materiality: dark inset panels, hairline borders, line-number gutters inside the document panel, one deep ambient shadow on the hero.",
+      "Copy-paste first: amber copy chips on the hero document and every codebox; the dependency snippet is the primary action.",
+      "Quiet motion: blinking caret, 0.15s chip transitions — all disabled under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Grammar Rule",
+        "body": "Inside code and document surfaces, color is assigned by token role, never decoration: keys blue, strings green, literals amber, warnings red, comments gray italic, punctuation muted. Outside those surfaces, chrome uses the neutral text colors with key blue as the single interaction accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ground Rule",
+        "body": "One dark ground, three surface levels (--bg, --bg-raise, --bg-inset). No light mode, no alternate section backgrounds, no gradients.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "JetBrains Mono owns structure — nav, headings, keys, labels, table headers, code. Literata owns reading — paragraphs, list bodies, descriptions, notes, the trademark block. No third face, no display font, no sans-serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The Inset Rule",
+        "body": "New surfaces get darker, not shadows. --bg-inset + 1px --edge is the container recipe; --bg-raise is reserved for small inline lifts (code chips, the TOC).",
+        "section": "elevation"
+      },
+      {
+        "name": "The Content Rule",
+        "body": "JSON notation (quotes, braces, colons, // comments) may appear only where JSON or code is the actual content: the hero demo document, code blocks, the 404 error object. Navigation, titles, headings, labels, and footer are written as plain words.",
+        "section": "overview"
+      }
+    ],
+    "dos": [
+      "Do express demos, examples, and machine output as highlighted JSON in an inset document or codebox panel.",
+      "Do give every copyable artifact (dependency, coordinate, snippet) an adjacent amber copy chip with done/fail states wired.",
+      "Do write page content as plain Markdown and let .prose dress it — Literata paragraphs, plain mono headings, amber inline code, inset pre blocks.",
+      "Do contain anything wide (tables, document lines, code) in its own overflow-x:auto panel; grid tracks that hold code use minmax(0,1fr); the page body never scrolls horizontally.",
+      "Do keep new sections inside --w-page (74rem) with 1.5rem side padding and hairline --edge separation."
+    ],
+    "donts": [
+      "Don't dress chrome as JSON — no quoted nav keys, no colon-suffixed headings, no pointer-path heading prefixes, no footer braces; that costume was explicitly removed.",
+      "Don't use cards, kickers/eyebrows, or a three-feature-card grid.",
+      "Don't introduce new colors, a light theme, gradients, or lifted shadows; the five semantic tokens plus neutrals are the entire palette, and the hero document owns the only shadow.",
+      "Don't add icon sets or glyph fonts; permitted glyphs are text characters already in use (▾ ▸ ↗ ✓ →) plus JSON punctuation inside code surfaces.",
+      "Don't set structural text in Literata or prose paragraphs in mono — the two voices never swap jobs.",
+      "Don't animate beyond the established grammar (caret blink, 0.15s chip transitions), always behind the reduced-motion kill switch."
+    ]
+  }
+}

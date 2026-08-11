@@ -1,0 +1,62 @@
+{{/*
+  Licensed to the Apache Software Foundation (ASF) under one
+  or more contributor license agreements.  See the NOTICE file
+  distributed with this work for additional information
+  regarding copyright ownership.  The ASF licenses this file
+  to you under the Apache License, Version 2.0 (the
+  "License"); you may not use this file except in compliance
+  with the License.  You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing,
+  software distributed under the License is distributed on an
+  "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+  KIND, either express or implied.  See the License for the
+  specific language governing permissions and limitations
+  under the License.
+*/}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }} — JSON-P and JSON-B for Java{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ .Description | default "Apache Johnzon implements the Jakarta JSON Processing (JSON-P 2.1) and JSON Binding (JSON-B 3.0) specifications." }}">
+  {{ with resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ "img/favicon-32x32.png" | relURL }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ "img/favicon-16x16.png" | relURL }}">
+  <link rel="shortcut icon" href="{{ "favicon.ico" | relURL }}">
+</head>
+<body{{ if .IsHome }} class="home"{{ end }}>
+{{ `<!--
+THESIS: Johnzon's material — highlighted JSON in a dark editor — carries the site,
+but only where JSON is real content (hero demo document, code, the 404 error
+object). Chrome stays plain: normal nav, plain title, plain headings. Refuses both
+the light OSS docs default and the full JSON-costume gimmick (user-directed rework).
+OWN-WORLD: Editor charcoal ground (#14171d); semantic token palette — key blue,
+string green, number amber, keyword red, comment gray; JetBrains Mono carries
+structure, Literata carries documentation prose; gutter line numbers and folds
+live inside the document panel only.
+STORY: A Java developer lands, reads a highlighted JSON object describing Johnzon,
+knows spec compliance in one glance, copies the dependency in one click, opens
+the module docs they need through ordinary navigation.
+FIRST VIEWPORT: Full-height parsed JSON document describing Johnzon, line-numbered
+gutter left, plain wordmark and nav across the top, primary action =
+copy-dependency inside the document at "latest".
+FORM: The Living JSON Document — candidate 4 of 7 on the grounded list; seed 50f763c5.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish
+review, the verdict, and DESIGN.md
+-->` | safeHTML }}
+{{ partial "header.html" . }}
+<main id="main">
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "footer.html" . }}
+{{ with resources.Get "js/site.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" defer></script>
+{{ end }}
+</body>
+</html>
