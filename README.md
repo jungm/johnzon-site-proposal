@@ -57,3 +57,11 @@ Any recent Hugo (standard edition) works; no other toolchain is required.
 
 The generated `public/` directory is what gets published. Run `./build-apidocs.sh` before
 publishing so `/apidocs/` is part of the output.
+
+## Licensing
+
+The site itself is licensed under the Apache License, Version 2.0 (see `LICENSE`).
+The bundled JetBrains Mono and Literata webfonts are distributed in binary form
+under the SIL Open Font License 1.1, a Category B license under the
+[ASF third-party license policy](https://www.apache.org/legal/resolved.html);
+their license texts are in `licenses/`.
