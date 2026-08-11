@@ -1,6 +1,6 @@
 ---
 name: Apache Johnzon
-description: A dark-editor world where highlighted JSON appears as real content — demo document, code, error objects — while chrome stays plain.
+description: An editor world — dark charcoal or cool-paper light, chosen by the OS — where highlighted JSON appears as real content while chrome stays plain.
 colors:
   editor-ground: "#14171d"
   panel-raise: "#1a1e26"
@@ -20,6 +20,24 @@ colors:
   string-hover: "#bfe89e"
   key-hover: "#9ac7ff"
   shadow-ink: "rgba(0, 0, 0, 0.7)"
+  light-editor-ground: "#f6f7f9"
+  light-panel-raise: "#ffffff"
+  light-panel-inset: "#eef0f4"
+  light-hairline-edge: "#d9dee6"
+  light-gutter-gray: "#808b9f"
+  light-plain-text: "#23272f"
+  light-soft-text: "#565f6f"
+  light-key-blue: "#175fc0"
+  light-string-green: "#3c7a15"
+  light-number-amber: "#8a5606"
+  light-keyword-red: "#b3392c"
+  light-comment-gray: "#5f6877"
+  light-punctuation: "#6f7887"
+  light-selection-blue: "#cfe0f7"
+  light-selection-text: "#14171d"
+  light-string-hover: "#2f6410"
+  light-key-hover: "#0f4a9c"
+  light-shadow-ink: "rgba(23, 33, 51, 0.35)"
 typography:
   body:
     fontFamily: "JetBrains Mono, ui-monospace, Cascadia Code, monospace"
@@ -155,18 +173,18 @@ components:
 
 Highlighted JSON is the site's material, but only where JSON is real content: the hero is a line-numbered parsed object with fold buttons and a blinking caret (the product's own material as demo), code blocks are tokenized, and the 404 shows a error object. Chrome is deliberately plain — a normal wordmark, plain lowercase nav words, plain headings, a plain footer. The world refuses both the category default (light OSS docs page, three feature cards) and the full JSON-costume chrome of the first iteration (nav-as-keys, quoted-key headings, pointer-path prefixes, footer brace), which was removed at the user's direction.
 
-The world is an editor: one dark charcoal ground, panels that inset rather than lift, 1px hairline edges, a gutter of absolute line numbers, and a strict five-color semantic token palette where every color means a grammatical role, never decoration. Two typographic voices split the work — JetBrains Mono carries all structure, Literata carries all documentation prose.
+The world is an editor with two OS-selected themes — dark charcoal and cool-paper light, switched purely by `prefers-color-scheme` with no toggle and no JS: panels that inset rather than lift, 1px hairline edges, a gutter of absolute line numbers, and a strict five-color semantic token palette where every color means a grammatical role, never decoration. Two typographic voices split the work — JetBrains Mono carries all structure, Literata carries all documentation prose.
 
 **Key Characteristics:**
 - JSON as content, never as costume: the hero document, code samples, and the 404 error object speak JSON; nav, title, headings, labels, and footer stay plain.
 - Color = grammar: blue keys, green strings, amber numbers/literals, red keywords/warnings, gray comments, muted punctuation.
-- Editor materiality: dark inset panels, hairline borders, line-number gutters, a single deep ambient shadow on the hero document.
+- Editor materiality: inset panels recessed below the ground, hairline borders, line-number gutters, a single deep ambient shadow on the hero document — in both the dark charcoal and cool-paper light themes.
 - Copy-paste first: amber copy chips sit inside the document and on every codebox; the dependency snippet is the primary action.
 - Quiet motion: a blinking caret and 0.15s chip transitions — all disabled under reduced motion.
 
 ## Colors
 
-A syntax-highlighting theme, not a brand palette: three charcoal grounds, two text neutrals, and five semantic accents that map one-to-one onto JSON token roles.
+A syntax-highlighting theme, not a brand palette: three grounds, two text neutrals, and five semantic accents that map one-to-one onto JSON token roles. Every role exists in two themes — the dark charcoal editor theme (canonical values below) and a cool-paper light theme (`light-*` values in the frontmatter, e.g. ground #f6f7f9, key blue #175fc0) — selected by the OS via `prefers-color-scheme` in one `@media` block in `main.css`; no color is defined outside the two token blocks. Light accents are the same hues re-derived darker to hold ≥4.5:1 on the paper grounds; both themes keep the same recess logic (inset darker than ground, raise lighter).
 
 ### Primary
 - **Key Blue** (#7cb8ff, `--key`): JSON object keys inside code surfaces, the default link color, nav hover/current, the focus outline, fold-button and TOC-link hover, and the blinking caret. The single interaction accent.
@@ -194,7 +212,7 @@ A syntax-highlighting theme, not a brand palette: three charcoal grounds, two te
 
 **The Content Rule.** JSON notation (quotes, braces, colons, `//` comments) may appear only where JSON or code is the actual content: the hero demo document, code blocks, the 404 error object. Navigation, titles, headings, labels, and footer are written as plain words.
 
-**The One Ground Rule.** One dark ground, three surface levels (`--bg`, `--bg-raise`, `--bg-inset`). No light mode, no alternate section backgrounds, no gradients.
+**The One Ground Rule.** One ground per theme, three surface levels (`--bg`, `--bg-raise`, `--bg-inset`). Theme choice belongs to the OS (`prefers-color-scheme`), never to a per-section decision: no alternate section backgrounds, no gradients, no in-page theme toggle.
 
 ## Typography
 
@@ -297,7 +315,7 @@ Every docs/single page opens with a comment-gray breadcrumb of its literal URL p
 ### Don't:
 - **Don't** dress chrome as JSON — no quoted nav keys, no colon-suffixed or slash-prefixed headings, no footer braces; that costume was explicitly removed at the user's direction.
 - **Don't** use cards, kickers/eyebrows, badges-as-decoration, or a three-feature-card grid — the world was built as a refusal of that default.
-- **Don't** introduce new colors, a light theme, gradients, or lifted shadows; the five semantic tokens plus neutrals are the entire palette, and the hero document owns the only shadow.
+- **Don't** introduce new colors, gradients, or lifted shadows; the five semantic tokens plus neutrals — each defined once per theme in the two `:root` token blocks — are the entire palette, and the hero document owns the only shadow. Never hardcode a color at a use site: a value outside the token blocks breaks one of the two themes.
 - **Don't** add icon sets or glyph fonts; the permitted glyphs are the text characters already in use (`↗ ✓ →`, and JSON punctuation inside code surfaces).
 - **Don't** set structural text (headings, nav, labels, tables) in Literata or prose paragraphs in mono — the two voices never swap jobs.
 - **Don't** animate beyond the established grammar (one-shot ignite, caret blink, 0.15s chip transitions), and never without the reduced-motion kill switch already in place.

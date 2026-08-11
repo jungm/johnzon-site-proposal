@@ -23,6 +23,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }} — JSON-P and JSON-B for Java{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ .Description | default "Apache Johnzon implements the Jakarta JSON Processing (JSON-P 2.1) and JSON Binding (JSON-B 3.0) specifications." }}">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171d">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
   {{ with resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}">
   {{ end }}
@@ -36,7 +38,8 @@ THESIS: Johnzon's material — highlighted JSON in a dark editor — carries the
 but only where JSON is real content (hero demo document, code, the 404 error
 object). Chrome stays plain: normal nav, plain title, plain headings. Refuses both
 the light OSS docs default and the full JSON-costume gimmick (user-directed rework).
-OWN-WORLD: Editor charcoal ground (#14171d); semantic token palette — key blue,
+OWN-WORLD: Editor ground — charcoal (#14171d) or cool paper (#f6f7f9) by OS
+prefers-color-scheme; semantic token palette — key blue,
 string green, number amber, keyword red, comment gray; JetBrains Mono carries
 structure, Literata carries documentation prose; gutter line numbers and folds
 live inside the document panel only.

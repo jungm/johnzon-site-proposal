@@ -63,7 +63,11 @@
 }
 
 /* ---------- tokens ---------- */
+/* Two editor themes, one grammar: the dark charcoal theme and a cool-paper light
+   theme selected by the OS via prefers-color-scheme. Every color is a token role;
+   both themes keep the same recess logic (inset darker than ground, raise lighter). */
 :root {
+  color-scheme: dark;
   --bg: #14171d;
   --bg-raise: #1a1e26;
   --bg-inset: #10131a;
@@ -72,15 +76,43 @@
   --fg: #ccd3dd;
   --fg-soft: #98a1b0;
   --key: #7cb8ff;
+  --key-hover: #9ac7ff;
   --str: #a3d97d;
+  --str-hover: #bfe89e;
   --num: #e5b567;
   --kw: #f28779;
   --cmt: #8a93a2;
   --p: #7c8596;
+  --sel-bg: #2b4a75;
+  --sel-fg: #e8eef7;
+  --doc-shadow: 0 16px 48px -24px rgba(0, 0, 0, 0.7);
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
   --serif: "Literata", Georgia, serif;
   --w-page: 74rem;
   --w-prose: 70ch;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #f6f7f9;
+    --bg-raise: #ffffff;
+    --bg-inset: #eef0f4;
+    --edge: #d9dee6;
+    --gutter: #808b9f;
+    --fg: #23272f;
+    --fg-soft: #565f6f;
+    --key: #175fc0;
+    --key-hover: #0f4a9c;
+    --str: #3c7a15;
+    --str-hover: #2f6410;
+    --num: #8a5606;
+    --kw: #b3392c;
+    --cmt: #5f6877;
+    --p: #6f7887;
+    --sel-bg: #cfe0f7;
+    --sel-fg: #14171d;
+    --doc-shadow: 0 16px 48px -24px rgba(23, 33, 51, 0.35);
+  }
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -99,7 +131,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: #2b4a75; color: #e8eef7; }
+::selection { background: var(--sel-bg); color: var(--sel-fg); }
 
 a { color: var(--key); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
@@ -111,7 +143,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .kw  { color: var(--kw); }
 .cmt { color: var(--cmt); font-style: italic; }
 .p   { color: var(--p); }
-a.str:hover { color: #bfe89e; }
+a.str:hover { color: var(--str-hover); }
 
 /* ---------- header ---------- */
 .site-header {
@@ -151,7 +183,7 @@ a.str:hover { color: #bfe89e; }
   background: var(--bg-inset);
   border: 1px solid var(--edge);
   border-radius: 8px;
-  box-shadow: 0 16px 48px -24px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--doc-shadow);
   overflow-x: auto;
 }
 .doc-lines {
@@ -205,7 +237,7 @@ a.str:hover { color: #bfe89e; }
   padding: 0.55rem 1.4rem;
   transition: background 0.15s ease-out, color 0.15s ease-out;
 }
-.btn:hover { background: #9ac7ff; border-color: #9ac7ff; text-decoration: none; }
+.btn:hover { background: var(--key-hover); border-color: var(--key-hover); text-decoration: none; }
 .btn-ghost { background: none; color: var(--fg); border-color: var(--edge); }
 .btn-ghost:hover { background: var(--bg-raise); border-color: var(--gutter); color: var(--fg); }
 
