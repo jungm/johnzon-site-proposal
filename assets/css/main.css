@@ -308,7 +308,7 @@ a.str:hover { color: var(--str-hover); }
   font-size: 0.85rem;
 }
 .module-list { counter-reset: mod -1; }
-.mod-head { display: flex; gap: 0.9rem; align-items: baseline; }
+.mod-head { display: grid; grid-template-columns: 11rem max-content; gap: 0.9rem; align-items: baseline; }
 .mod-name { color: var(--str); font-weight: 500; }
 .mod-tag {
   font-size: 0.7rem;
