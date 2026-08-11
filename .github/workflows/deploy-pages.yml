@@ -52,7 +52,21 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      - name: Read release version
+        id: version
+        run: echo "version=$(sed -n 's/^[[:space:]]*version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' hugo.toml | head -1)" >> "$GITHUB_OUTPUT"
+
+      # The Javadoc build only depends on the released Johnzon tag, so the
+      # finished apidocs can be cached per version and the Maven build skipped.
+      - name: Cache built apidocs
+        id: apidocs-cache
+        uses: actions/cache@v4
+        with:
+          path: static/apidocs
+          key: apidocs-${{ steps.version.outputs.version }}
+
       - name: Build Javadoc (static/apidocs)
+        if: steps.apidocs-cache.outputs.cache-hit != 'true'
         run: ./build-apidocs.sh
 
       - name: Build site
