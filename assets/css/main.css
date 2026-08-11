@@ -224,13 +224,13 @@ a.str:hover { color: var(--str-hover); }
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--bg-inset);
-  background: var(--key);
-  border: 1px solid var(--key);
+  background: color-mix(in srgb, var(--key) 92%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--key) 92%, var(--bg));
   border-radius: 4px;
   padding: 0.55rem 1.4rem;
   transition: background 0.15s ease-out, color 0.15s ease-out;
 }
-.btn:hover { background: var(--key-hover); border-color: var(--key-hover); text-decoration: none; }
+.btn:hover { background: color-mix(in srgb, var(--key-hover) 92%, var(--bg)); border-color: color-mix(in srgb, var(--key-hover) 92%, var(--bg)); text-decoration: none; }
 .btn-ghost { background: none; color: var(--fg); border-color: var(--edge); }
 .btn-ghost:hover { background: var(--bg-raise); border-color: var(--gutter); color: var(--fg); }
 
