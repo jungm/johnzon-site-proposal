@@ -356,7 +356,6 @@ a.str:hover { color: var(--str-hover); }
 .docs-nav-ext { margin-top: 0.5rem; }
 .docs-nav-ext .ext { color: var(--p); margin-left: 0.3em; }
 
-.crumb { color: var(--cmt); font-size: 0.8rem; margin-bottom: 0.4rem; }
 .artifact-line { font-size: 0.95rem; margin-bottom: 1.5rem; overflow-wrap: anywhere; }
 .next-link { margin-top: 3rem; border-top: 1px solid var(--edge); padding-top: 1.25rem; }
 
