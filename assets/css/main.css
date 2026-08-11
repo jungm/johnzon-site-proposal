@@ -204,13 +204,6 @@ a.str:hover { color: var(--str-hover); }
 .dl a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .hero-name { font-weight: 700; }
 
-.caret {
-  display: inline-block; width: 0.6ch; height: 1.1em;
-  background: var(--key); vertical-align: text-bottom;
-  animation: blink 1.1s steps(1) infinite;
-}
-@keyframes blink { 50% { opacity: 0; } }
-
 .hero-tagline {
   margin: 2rem auto 0;
   max-width: 60ch;
