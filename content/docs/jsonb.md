@@ -28,9 +28,10 @@ description: "The Jakarta JSON Binding (JSON-B 3.0) implementation, built on the
 mapper](/docs/mapper/), fully reusing JSON-B as its API:
 
 ```java
-Jsonb jsonb = JsonbBuilder.create();
-String json = jsonb.toJson(myObject);
-MyObject back = jsonb.fromJson(json, MyObject.class);
+try (Jsonb jsonb = JsonbBuilder.create()) {
+    String json = jsonb.toJson(myObject);
+    MyObject back = jsonb.fromJson(json, MyObject.class);
+}
 ```
 
 ## Johnzon-specific configuration
@@ -77,14 +78,16 @@ I/O. Any `Reader` implementing `Supplier<JsonStructure>` or `Writer` implementin
 ```java
 final JsonValueReader<Simple> reader = new JsonValueReader<>(
     Json.createObjectBuilder().add("value", "simple").build());
-final Jsonb jsonb = getJohnzonJsonb();
-final Simple simple = jsonb.fromJson(reader, SomeModel.class);
+try (Jsonb jsonb = getJohnzonJsonb()) {
+    final Simple simple = jsonb.fromJson(reader, SomeModel.class);
+}
 ```
 
 ```java
 final JsonValueWriter writer = new JsonValueWriter();
-final Jsonb jsonb = getJohnzonJsonb();
-jsonb.toJson(object, writer);
+try (Jsonb jsonb = getJohnzonJsonb()) {
+    jsonb.toJson(object, writer);
+}
 final JsonObject jsonObject = writer.getObject();
 ```
 

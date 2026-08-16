@@ -30,10 +30,11 @@ implementation you choose:
 ```java
 final MySuperObject object = createObject();
 
-final Mapper mapper = new MapperBuilder().build();
-mapper.writeObject(object, outputStream);
+try (Mapper mapper = new MapperBuilder().build()) {
+    mapper.writeObject(object, outputStream);
 
-final MySuperObject otherObject = mapper.readObject(inputStream, MySuperObject.class);
+    final MySuperObject otherObject = mapper.readObject(inputStream, MySuperObject.class);
+}
 ```
 
 The mapper uses a direct Java-to-JSON representation. This bean:

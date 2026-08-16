@@ -67,7 +67,7 @@
         {{ transform.Highlight $deps "xml" }}
       </div>
       <div>
-        {{ transform.Highlight "Jsonb jsonb = JsonbBuilder.create();\nString json = jsonb.toJson(order);\nOrder back = jsonb.fromJson(json, Order.class);" "java" }}
+        {{ transform.Highlight "try (Jsonb jsonb = JsonbBuilder.create()) {\n    String json = jsonb.toJson(order);\n    Order back = jsonb.fromJson(json, Order.class);\n}" "java" }}
         <p class="qs-note">In a Jakarta EE server the API jars are already there, so mark them
           <code>provided</code> or drop them. Apache TomEE ships Johnzon as its default JSON provider.</p>
         <p class="qs-note">Only need parsing, without binding? <code>johnzon-core</code> and
