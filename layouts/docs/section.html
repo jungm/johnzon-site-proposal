@@ -20,13 +20,13 @@
 <div class="docs-grid">
   {{ partial "docs-nav.html" . }}
   <article class="prose">
-    <h1 class="ptr">{{ .Title }}</h1>
+    <h1>{{ .Title }}</h1>
     {{ .Content }}
     <h2>Module documentation</h2>
     <ul class="docs-index">
       {{ range .Pages.ByWeight }}
       <li>
-        <a href="{{ .RelPermalink }}">{{ .Params.short | default .Title }}</a>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
         <span class="docs-index-desc">{{ .Description }}</span>
       </li>
       {{ end }}

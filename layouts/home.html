@@ -18,152 +18,143 @@
 */}}
 {{ define "main" }}
 {{ $v := site.Params.version }}
-<section class="hero" aria-label="Apache Johnzon overview">
-  <div class="doc" role="presentation">
-    <div class="doc-lines">
-      <span class="ln" aria-hidden="true"></span>
-      <p class="dl"><span class="p">{</span></p>
-
-      <span class="ln" aria-hidden="true"></span>
-      <p class="dl in1"><span class="key">"name"</span><span class="p">:</span> <span class="str hero-name">"Apache Johnzon"</span><span class="p">,</span></p>
-
-      <span class="ln" aria-hidden="true"></span>
-      <p class="dl in1"><span class="key">"does"</span><span class="p">:</span> <span class="str">"<a class="str" href="{{ "docs/core/" | relURL }}">JSON parsing, generation</a> <a class="str" href="{{ "docs/jsonb/" | relURL }}">and object binding for Java</a>"</span><span class="p">,</span></p>
-
-      <span class="ln" aria-hidden="true"></span>
-      <p class="dl in1"><span class="key">"implements"</span><span class="p">:</span> <span class="p">[</span><a class="str" href="https://jakarta.ee/specifications/jsonp/2.1/">"{{ site.Params.jsonp }}"</a><span class="p">,</span> <a class="str" href="https://jakarta.ee/specifications/jsonb/3.0/">"{{ site.Params.jsonb }}"</a><span class="p">],</span></p>
-
-      <span class="ln" aria-hidden="true"></span>
-      <p class="dl in1"><span class="key">"status"</span><span class="p">:</span> <span class="str">"Top Level Project of the Apache Software Foundation"</span><span class="p">,</span></p>
-
-      <span class="ln" aria-hidden="true"></span>
-      <p class="dl in1"><span class="key">"since"</span><span class="p">:</span> <span class="num">2014</span><span class="p">,</span></p>
-
-      <span class="ln" aria-hidden="true"></span>
-      <p class="dl in1"><span class="key">"latest"</span><span class="p">:</span> <span class="str">"{{ $v }}"</span><span class="p">,</span>
-        <button class="copy-chip" data-copy="&lt;dependency&gt;&#10;  &lt;groupId&gt;org.apache.johnzon&lt;/groupId&gt;&#10;  &lt;artifactId&gt;johnzon-jsonb&lt;/artifactId&gt;&#10;  &lt;version&gt;{{ $v }}&lt;/version&gt;&#10;&lt;/dependency&gt;">copy &lt;dependency&gt;</button>
-      </p>
-
-      <span class="ln" aria-hidden="true"></span>
-      <p class="dl in1"><span class="key">"modules"</span><span class="p">:</span> <span class="p">[</span>{{ range $i, $m := slice
-        (dict "n" "core" "u" "docs/core/")
-        (dict "n" "mapper" "u" "docs/mapper/")
-        (dict "n" "jsonb" "u" "docs/jsonb/")
-        (dict "n" "jaxrs" "u" "docs/jaxrs/")
-        (dict "n" "websocket" "u" "docs/websocket/") }}{{ if $i }}<span class="p">,</span> {{ end }}<a class="str" href="{{ $m.u | relURL }}">"{{ $m.n }}"</a>{{ end }}<span class="p">],</span></p>
-
-      <span class="ln" aria-hidden="true"></span>
-      <p class="dl in1"><span class="key">"license"</span><span class="p">:</span> <a class="str" href="https://www.apache.org/licenses/LICENSE-2.0">"Apache-2.0"</a></p>
-
-      <span class="ln" aria-hidden="true"></span>
-      <p class="dl"><span class="p">}</span></p>
+{{ $deps := printf `<dependency>
+  <groupId>org.apache.johnzon</groupId>
+  <artifactId>johnzon-jsonb</artifactId>
+  <version>%s</version>
+</dependency>
+<dependency>
+  <groupId>jakarta.json</groupId>
+  <artifactId>jakarta.json-api</artifactId>
+  <version>2.1.3</version>
+</dependency>
+<dependency>
+  <groupId>jakarta.json.bind</groupId>
+  <artifactId>jakarta.json.bind-api</artifactId>
+  <version>3.0.0</version>
+</dependency>` $v }}
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <h1>Apache Johnzon&trade;</h1>
+      <p class="hero-lead">Apache Johnzon is an implementation of the Jakarta
+        <a href="https://jakarta.ee/specifications/jsonp/2.1/">JSON Processing ({{ site.Params.jsonp }})</a> and
+        <a href="https://jakarta.ee/specifications/jsonb/3.0/">JSON Binding ({{ site.Params.jsonb }})</a>
+        specifications: a streaming parser and generator, an object mapper, and
+        integrations for JAX-RS and WebSocket.</p>
+      <p class="hero-lead">A Top Level Project of the Apache Software Foundation since 2014,
+        released under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.</p>
+      <div class="hero-actions">
+        <a class="btn" href="{{ "docs/" | relURL }}">Get started</a>
+        <a class="btn btn-secondary" href="{{ "download/" | relURL }}">Download {{ $v }}</a>
+      </div>
     </div>
-  </div>
-  <p class="hero-tagline">Apache Johnzon implements Jakarta&nbsp;JSON&nbsp;Processing (JSON-P&nbsp;2.1) and JSON&nbsp;Binding (JSON-B&nbsp;3.0). It ships a streaming parser, an object mapper and integrations for JAX-RS and WebSocket.</p>
-  <div class="hero-actions">
-    <a class="btn" href="{{ "docs/" | relURL }}">Get started</a>
-    <a class="btn btn-ghost" href="{{ "download/" | relURL }}">Download</a>
+    <div class="hero-logo">
+      <img src="{{ "img/johnzon_logo.png" | relURL }}" alt="" width="367" height="233">
+    </div>
   </div>
 </section>
 
-<section class="band" id="quickstart">
-  <h2 class="ptr">Quickstart</h2>
-  <p class="band-intro">Most projects want <code>johnzon-jsonb</code>. It implements the standard Jakarta JSON-B API and pulls the mapper and the core parser with it. Add it together with the Jakarta API jars:</p>
-  <div class="band-body qs-single">
-    <div class="qs-col">
+<section class="band band-alt" id="quickstart">
+  <div class="container">
+    <h2>Quickstart</h2>
+    <p class="band-intro">Most projects want <code>johnzon-jsonb</code>. It implements the
+      standard Jakarta JSON-B API and pulls the mapper and the core parser with it. Add it
+      together with the Jakarta API jars:</p>
+    <div class="band-body">
       <div class="codebox">
-        <button class="copy-chip" data-copy="&lt;dependency&gt;&#10;  &lt;groupId&gt;org.apache.johnzon&lt;/groupId&gt;&#10;  &lt;artifactId&gt;johnzon-jsonb&lt;/artifactId&gt;&#10;  &lt;version&gt;{{ $v }}&lt;/version&gt;&#10;&lt;/dependency&gt;&#10;&lt;dependency&gt;&#10;  &lt;groupId&gt;jakarta.json&lt;/groupId&gt;&#10;  &lt;artifactId&gt;jakarta.json-api&lt;/artifactId&gt;&#10;  &lt;version&gt;2.1.3&lt;/version&gt;&#10;&lt;/dependency&gt;&#10;&lt;dependency&gt;&#10;  &lt;groupId&gt;jakarta.json.bind&lt;/groupId&gt;&#10;  &lt;artifactId&gt;jakarta.json.bind-api&lt;/artifactId&gt;&#10;  &lt;version&gt;3.0.0&lt;/version&gt;&#10;&lt;/dependency&gt;">copy</button>
-<pre><code><span class="p">&lt;</span><span class="key">dependency</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="key">groupId</span><span class="p">&gt;</span>org.apache.johnzon<span class="p">&lt;/</span><span class="key">groupId</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="key">artifactId</span><span class="p">&gt;</span><span class="str">johnzon-jsonb</span><span class="p">&lt;/</span><span class="key">artifactId</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="key">version</span><span class="p">&gt;</span><span class="num">{{ $v }}</span><span class="p">&lt;/</span><span class="key">version</span><span class="p">&gt;</span>
-<span class="p">&lt;/</span><span class="key">dependency</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="key">dependency</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="key">groupId</span><span class="p">&gt;</span>jakarta.json<span class="p">&lt;/</span><span class="key">groupId</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="key">artifactId</span><span class="p">&gt;</span><span class="str">jakarta.json-api</span><span class="p">&lt;/</span><span class="key">artifactId</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="key">version</span><span class="p">&gt;</span><span class="num">2.1.3</span><span class="p">&lt;/</span><span class="key">version</span><span class="p">&gt;</span>
-<span class="p">&lt;/</span><span class="key">dependency</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="key">dependency</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="key">groupId</span><span class="p">&gt;</span>jakarta.json.bind<span class="p">&lt;/</span><span class="key">groupId</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="key">artifactId</span><span class="p">&gt;</span><span class="str">jakarta.json.bind-api</span><span class="p">&lt;/</span><span class="key">artifactId</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="key">version</span><span class="p">&gt;</span><span class="num">3.0.0</span><span class="p">&lt;/</span><span class="key">version</span><span class="p">&gt;</span>
-<span class="p">&lt;/</span><span class="key">dependency</span><span class="p">&gt;</span></code></pre>
+        <button class="copy-btn" data-copy="{{ $deps }}">Copy</button>
+        {{ transform.Highlight $deps "xml" }}
       </div>
-    </div>
-    <div class="qs-col">
-      <div class="codebox">
-<pre><code><span class="kw">Jsonb</span> jsonb = <span class="kw">JsonbBuilder</span>.create();
-<span class="kw">String</span> json = jsonb.toJson(order);
-<span class="kw">Order</span> back = jsonb.fromJson(json, Order.class);</code></pre>
+      <div>
+        {{ transform.Highlight "Jsonb jsonb = JsonbBuilder.create();\nString json = jsonb.toJson(order);\nOrder back = jsonb.fromJson(json, Order.class);" "java" }}
+        <p class="qs-note">In a Jakarta EE server the API jars are already there, so mark them
+          <code>provided</code> or drop them. Apache TomEE ships Johnzon as its default JSON provider.</p>
+        <p class="qs-note">Only need parsing, without binding? <code>johnzon-core</code> and
+          <code>jakarta.json-api</code> cover that. See
+          <a href="{{ "docs/" | relURL }}">Getting started</a> for details and Gradle coordinates.</p>
       </div>
-      <p class="qs-note">In a Jakarta EE server the API jars are already there, so mark them <code>provided</code> or drop them. Apache TomEE ships Johnzon as its default JSON provider.</p>
-      <p class="qs-note">Only need parsing, without binding? <code>johnzon-core</code> and <code>jakarta.json-api</code> cover that. See <a href="{{ "docs/" | relURL }}">Getting started</a> for details and Gradle coordinates.</p>
     </div>
   </div>
 </section>
 
 <section class="band" id="modules">
-  <h2 class="ptr">Modules</h2>
-  <ol class="module-list">
-    <li>
-      <div class="mod-head"><a class="mod-name" href="{{ "docs/core/" | relURL }}">johnzon-core</a><span class="mod-tag">stable</span></div>
-      <p>The JSON-P {{ site.Params.jsonp | replaceRE "JSON-P " "" }} implementation: streaming parser and generator, tree model, pointers, patches, tunable buffer strategies.</p>
-    </li>
-    <li>
-      <div class="mod-head"><a class="mod-name" href="{{ "docs/mapper/" | relURL }}">johnzon-mapper</a><span class="mod-tag">stable</span></div>
-      <p>Johnzon's own object mapper: annotations, converters, adapters and access modes on top of any JSON-P implementation.</p>
-    </li>
-    <li>
-      <div class="mod-head"><a class="mod-name" href="{{ "docs/jsonb/" | relURL }}">johnzon-jsonb</a><span class="mod-tag">stable</span></div>
-      <p>The JSON-B {{ site.Params.jsonb | replaceRE "JSON-B " "" }} implementation, built on the mapper, with Johnzon-specific tuning properties and CDI integration.</p>
-    </li>
-    <li>
-      <div class="mod-head"><a class="mod-name" href="{{ "docs/jaxrs/" | relURL }}">johnzon-jaxrs</a><span class="mod-tag">stable</span></div>
-      <p>JAX-RS message body readers and writers. Apache TomEE uses it as its default JSON provider.</p>
-    </li>
-    <li>
-      <div class="mod-head"><a class="mod-name" href="{{ "docs/websocket/" | relURL }}">johnzon-websocket</a><span class="mod-tag">stable</span></div>
-      <p>Encoders and decoders integrating JSON-P, the mapper and JSON-B with the Java WebSocket API (JSR&nbsp;356).</p>
-    </li>
-    <li>
-      <div class="mod-head"><a class="mod-name" href="{{ "docs/extras/" | relURL }}">extras</a></div>
-      <p>JSON Schema validation, JSON Logic evaluation, JSON-B extensions and OSGi JAX-RS whiteboard integration.</p>
-    </li>
-  </ol>
+  <div class="container">
+    <h2>Modules</h2>
+    <p class="band-intro">Johnzon is modular: use only the pieces you need. Each module is a
+      single Maven artifact under the <code>org.apache.johnzon</code> groupId.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Module</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="{{ "docs/core/" | relURL }}"><code>johnzon-core</code></a></td>
+            <td>The JSON-P {{ site.Params.jsonp | replaceRE "JSON-P " "" }} implementation: streaming parser and generator, tree model, pointers, patches, tunable buffer strategies.</td>
+          </tr>
+          <tr>
+            <td><a href="{{ "docs/mapper/" | relURL }}"><code>johnzon-mapper</code></a></td>
+            <td>Johnzon's own object mapper: annotations, converters, adapters and access modes on top of any JSON-P implementation.</td>
+          </tr>
+          <tr>
+            <td><a href="{{ "docs/jsonb/" | relURL }}"><code>johnzon-jsonb</code></a></td>
+            <td>The JSON-B {{ site.Params.jsonb | replaceRE "JSON-B " "" }} implementation, built on the mapper, with Johnzon-specific tuning properties and CDI integration.</td>
+          </tr>
+          <tr>
+            <td><a href="{{ "docs/jaxrs/" | relURL }}"><code>johnzon-jaxrs</code></a></td>
+            <td>JAX-RS message body readers and writers. Apache TomEE uses it as its default JSON provider.</td>
+          </tr>
+          <tr>
+            <td><a href="{{ "docs/websocket/" | relURL }}"><code>johnzon-websocket</code></a></td>
+            <td>Encoders and decoders integrating JSON-P, the mapper and JSON-B with the Java WebSocket API (JSR&nbsp;356).</td>
+          </tr>
+          <tr>
+            <td><a href="{{ "docs/extras/" | relURL }}">extras</a></td>
+            <td>JSON Schema validation, JSON Logic evaluation, JSON-B extensions and OSGi JAX-RS whiteboard integration.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
-<section class="band" id="versions">
-  <h2 class="ptr">Versions</h2>
-  <div class="table-wrap">
-    <table class="versions-table">
-      <thead>
-        <tr><th>Line</th><th>Namespace</th><th>Implements</th><th>Platform</th><th></th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><span class="num">2.x</span></td>
-          <td><code>jakarta.*</code></td>
-          <td>JSON-P 2.1 · JSON-B 3.0</td>
-          <td>Jakarta EE 10+</td>
-          <td><span class="mod-tag">current</span></td>
-        </tr>
-        <tr>
-          <td><span class="num">1.3.x</span></td>
-          <td><code>javax.*</code></td>
-          <td>JSON-P 1.1 · JSON-B 1.0</td>
-          <td>Java EE 8</td>
-          <td><span class="mod-tag">maintenance</span></td>
-        </tr>
-        <tr>
-          <td><span class="num">1.0.x</span></td>
-          <td><code>javax.*</code></td>
-          <td>JSON-P 1.0</td>
-          <td>Java EE 7</td>
-          <td><span class="mod-tag warn">EOL</span></td>
-        </tr>
-      </tbody>
-    </table>
+<section class="band band-line" id="versions">
+  <div class="container">
+    <h2>Versions</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Line</th><th>Namespace</th><th>Implements</th><th>Platform</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2.x</td>
+            <td><code>jakarta.*</code></td>
+            <td>JSON-P 2.1, JSON-B 3.0</td>
+            <td>Jakarta EE 10+</td>
+            <td>Current</td>
+          </tr>
+          <tr>
+            <td>1.3.x</td>
+            <td><code>javax.*</code></td>
+            <td>JSON-P 1.1, JSON-B 1.0</td>
+            <td>Java EE 8</td>
+            <td>Maintenance</td>
+          </tr>
+          <tr>
+            <td>1.0.x</td>
+            <td><code>javax.*</code></td>
+            <td>JSON-P 1.0</td>
+            <td>Java EE 7</td>
+            <td>End of life</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="band-note">1.2.x artifacts are also published with a <code>jakarta</code> classifier
+      via bytecode transformation. All releases on the
+      <a href="{{ "download/" | relURL }}">download page</a>.</p>
   </div>
-  <p class="band-note">1.2.x artifacts are also published with a <code>jakarta</code> classifier via bytecode transformation. All releases on the <a href="{{ "download/" | relURL }}">download page</a>.</p>
 </section>
 {{ end }}

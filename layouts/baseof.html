@@ -23,8 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }} — JSON-P and JSON-B for Java{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ .Description | default "Apache Johnzon implements the Jakarta JSON Processing (JSON-P 2.1) and JSON Binding (JSON-B 3.0) specifications." }}">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171d">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
+  <meta name="theme-color" content="#ffffff">
   {{ with resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}">
   {{ end }}
@@ -34,22 +33,21 @@
 </head>
 <body{{ if .IsHome }} class="home"{{ end }}>
 {{ `<!--
-THESIS: Johnzon's material — highlighted JSON in a dark editor — carries the site,
-but only where JSON is real content (hero demo document, code, the 404 error
-object). Chrome stays plain: normal nav, plain title, plain headings. Refuses both
-the light OSS docs default and the full JSON-costume gimmick (user-directed rework).
-OWN-WORLD: Editor ground — charcoal (#14171d) or cool paper (#f6f7f9) by OS
-prefers-color-scheme; semantic token palette — key blue,
-string green, number amber, keyword red, comment gray; JetBrains Mono carries
-structure, Literata carries documentation prose; gutter line numbers and folds
-live inside the document panel only.
-STORY: A Java developer lands, reads a highlighted JSON object describing Johnzon,
-knows spec compliance in one glance, copies the dependency in one click, opens
-the module docs they need through ordinary navigation.
-FIRST VIEWPORT: Full-height parsed JSON document describing Johnzon, line-numbered
-gutter left, plain wordmark and nav across the top, primary action =
-copy-dependency inside the document at "latest".
-FORM: The Living JSON Document — candidate 4 of 7 on the grounded list; seed 50f763c5.
+THESIS: An ASF project site that reads as a native sibling of Camel and Kafka;
+refuses every AI-editorial tell (dark editor world, serif+mono pairing, rounded
+chips and badges) in favor of the foundation's own plain grammar, executed at
+the polish level of the modern ASF sites.
+OWN-WORLD: White ground, Open Sans, mono confined to code; the logo's own brand
+pair — Johnzon blue #0080b5 (actions, links) and Apache brown #a8692b (home
+section headings); near-square corners (2-3px); alternating white/#f5f5f5 bands;
+light #f5f5f5 footer with link columns, feather, and the full trademark block.
+STORY: A Java developer lands, reads the one-sentence spec-compliance definition,
+copies the johnzon-jsonb dependency, and reaches module docs through ordinary
+ASF-style navigation.
+FIRST VIEWPORT: White hero — h1 "Apache Johnzon(tm)" with spec definition left,
+project logo right, Get started (solid blue) + Download buttons under the text.
+FORM: ASF project-site canon, played straight (user-chosen standing exit; peers
+Apache Camel and Apache Kafka; no seed roll).
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish
 review, the verdict, and DESIGN.md
 -->` | safeHTML }}

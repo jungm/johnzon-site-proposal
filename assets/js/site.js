@@ -16,11 +16,9 @@
   specific language governing permissions and limitations
   under the License.
 */
-// Copy chips: write the dependency snippet to the clipboard and confirm inline.
-document.querySelectorAll('.copy-chip').forEach(function (btn) {
+// Copy buttons: write the snippet to the clipboard and confirm inline.
+document.querySelectorAll('.copy-btn').forEach(function (btn) {
   var label = btn.textContent;
-  var artifact = (btn.dataset.copy.match(/<artifactId>([^<]+)</) || [])[1];
-  if (artifact) btn.title = 'copy ' + artifact + ' Maven dependency';
   var reset = function () {
     setTimeout(function () {
       btn.textContent = label;
@@ -29,11 +27,11 @@ document.querySelectorAll('.copy-chip').forEach(function (btn) {
   };
   btn.addEventListener('click', function () {
     navigator.clipboard.writeText(btn.dataset.copy).then(function () {
-      btn.textContent = artifact ? 'copied ' + artifact + ' ✓' : 'copied ✓';
+      btn.textContent = 'Copied';
       btn.classList.add('done');
       reset();
     }, function () {
-      btn.textContent = 'copy blocked by browser, copy the snippet manually';
+      btn.textContent = 'Copy blocked, select the text manually';
       btn.classList.add('fail');
       reset();
     });

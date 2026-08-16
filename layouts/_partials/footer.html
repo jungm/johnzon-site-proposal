@@ -18,21 +18,46 @@
 */}}
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="asf-links" aria-label="Apache Software Foundation">
-      <a href="https://www.apache.org/">Foundation</a>
-      <a href="https://www.apache.org/events/current-event.html">Events</a>
-      <a href="https://www.apache.org/licenses/">License</a>
-      <a href="https://www.apache.org/security/">Security</a>
-      <a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a>
-      <a href="https://www.apache.org/foundation/thanks.html">Thanks</a>
-      <a href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy</a>
-    </nav>
-    <p class="trademark">
-      Copyright © 2014–{{ now.Year }} The Apache Software Foundation, licensed under the
-      <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.<br>
-      Apache Johnzon, Apache, the Apache feather logo, and the Apache Johnzon project logos are
-      trademarks of The Apache Software Foundation.<br>
-      All other marks mentioned may be trademarks or registered trademarks of their respective owners.
-    </p>
+    <div class="footer-cols">
+      <nav aria-label="Project">
+        <h3>Apache Johnzon</h3>
+        <ul>
+          <li><a href="{{ "docs/" | relURL }}">Documentation</a></li>
+          <li><a href="{{ "download/" | relURL }}">Download</a></li>
+          <li><a href="{{ "community/" | relURL }}">Community</a></li>
+          <li><a href="{{ "security/" | relURL }}">Security</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Resources">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="{{ site.Params.github }}">GitHub</a></li>
+          <li><a href="{{ site.Params.jira }}">Issue tracker</a></li>
+          <li><a href="{{ strings.TrimPrefix "/" site.Params.javadoc | relURL }}">Javadoc</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Apache Software Foundation">
+        <h3>The Apache Software Foundation</h3>
+        <ul>
+          <li><a href="https://www.apache.org/">Foundation</a></li>
+          <li><a href="https://www.apache.org/licenses/">License</a></li>
+          <li><a href="https://www.apache.org/events/current-event.html">Events</a></li>
+          <li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li>
+          <li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li>
+          <li><a href="https://www.apache.org/security/">Security</a></li>
+          <li><a href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-legal">
+      <img src="{{ "img/feather.svg" | relURL }}" alt="Apache feather logo">
+      <p class="trademark">
+        Copyright © 2014–{{ now.Year }} The Apache Software Foundation, licensed under the
+        <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.<br>
+        Apache Johnzon, Johnzon, Apache, the Apache feather logo, and the Apache Johnzon project logo
+        are trademarks of The Apache Software Foundation.
+        All other marks mentioned may be trademarks or registered trademarks of their respective owners.
+      </p>
+    </div>
   </div>
 </footer>

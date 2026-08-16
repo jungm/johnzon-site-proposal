@@ -18,14 +18,16 @@
 */}}
 <header class="site-header">
   <nav class="site-nav" aria-label="Main">
-    <a class="brand" href="{{ site.Home.RelPermalink }}"><img class="brand-feather" src="{{ "img/feather.svg" | relURL }}" alt="" width="14" height="21">Apache <strong>Johnzon</strong></a>
-    <ul class="nav-keys">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">
+      <img src="{{ "img/johnzon_logo.png" | relURL }}" alt="Apache Johnzon" width="367" height="233">
+    </a>
+    <ul class="nav-links">
       {{ $current := . }}
       {{ range site.Menus.main }}
       {{ $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) (hasPrefix $current.RelPermalink .URL) }}
       <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
       {{ end }}
-      <li class="nav-ext"><a href="{{ site.Params.github }}">GitHub<span class="ext" aria-hidden="true">↗</span></a></li>
+      <li><a href="{{ site.Params.github }}">GitHub</a></li>
     </ul>
     <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">Menu</button>
   </nav>
@@ -34,7 +36,7 @@
       {{ range site.Menus.main }}
       <li><a href="{{ .URL }}">{{ .Name }}</a></li>
       {{ end }}
-      <li><a href="{{ site.Params.github }}">GitHub<span class="ext" aria-hidden="true">↗</span></a></li>
+      <li><a href="{{ site.Params.github }}">GitHub</a></li>
     </ul>
   </div>
 </header>

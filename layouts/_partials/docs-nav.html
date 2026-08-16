@@ -22,9 +22,9 @@
   <ul>
     {{ range $docs.Pages.ByWeight }}
     <li>
-      <a href="{{ .RelPermalink }}"{{ if eq $ . }} aria-current="page"{{ end }}>{{ .Params.short | default .Title }}</a>
+      <a href="{{ .RelPermalink }}"{{ if eq $ . }} aria-current="page"{{ end }}>{{ .Title }}</a>
     </li>
     {{ end }}
-    <li class="docs-nav-ext"><a href="{{ strings.TrimPrefix "/" site.Params.javadoc | relURL }}">Javadoc<span class="ext" aria-hidden="true">↗</span></a></li>
+    <li class="docs-nav-ext"><a href="{{ strings.TrimPrefix "/" site.Params.javadoc | relURL }}">Javadoc</a></li>
   </ul>
 </nav>

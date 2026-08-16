@@ -20,10 +20,10 @@
 <div class="docs-grid">
   {{ partial "docs-nav.html" . }}
   <article class="prose">
-    <h1 class="ptr">{{ .Title }}</h1>
+    <h1>{{ .Title }}</h1>
     {{ with .Params.artifact }}
-    <p class="artifact-line"><span class="str">org.apache.johnzon:{{ . }}</span>
-      <button class="copy-chip" data-copy="&lt;dependency&gt;&#10;  &lt;groupId&gt;org.apache.johnzon&lt;/groupId&gt;&#10;  &lt;artifactId&gt;{{ . }}&lt;/artifactId&gt;&#10;  &lt;version&gt;{{ site.Params.version }}&lt;/version&gt;&#10;&lt;/dependency&gt;">copy &lt;dependency&gt;</button>
+    <p class="artifact-line"><code>org.apache.johnzon:{{ . }}:{{ site.Params.version }}</code>
+      <button class="copy-btn" data-copy="&lt;dependency&gt;&#10;  &lt;groupId&gt;org.apache.johnzon&lt;/groupId&gt;&#10;  &lt;artifactId&gt;{{ . }}&lt;/artifactId&gt;&#10;  &lt;version&gt;{{ site.Params.version }}&lt;/version&gt;&#10;&lt;/dependency&gt;">Copy Maven dependency</button>
     </p>
     {{ end }}
     {{ if gt (len .TableOfContents) 60 }}
@@ -37,7 +37,7 @@
     {{ $next := "" }}{{ $found := false }}
     {{ range $pages }}{{ if $found }}{{ if eq $next "" }}{{ $next = . }}{{ end }}{{ end }}{{ if eq . $ }}{{ $found = true }}{{ end }}{{ end }}
     {{ with $next }}
-    <p class="next-link">Next: <a href="{{ .RelPermalink }}">{{ .Title }}</a> →</p>
+    <p class="next-link">Next: <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
     {{ end }}
   </article>
 </div>

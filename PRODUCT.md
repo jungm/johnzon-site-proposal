@@ -60,6 +60,7 @@ Fully spec-compliant JSON-P 2.1 + JSON-B 3.0 implementation from the ASF, modula
 
 - Name: Apache Johnzon. ASF project — Apache feather/branding requirements and required footer links are binding
 - Existing logo assets in current site (images/) may be reused or redrawn; no other binding visual identity
+- Standing preference: the site follows the ASF project-site canon played straight, at the craft level of Apache Camel and Apache Kafka — light-only white ground, Open Sans, mono confined to code, near-square corners, no badge/chip decoration. Distinctive "AI-editorial" visual worlds (dark editor themes, serif+mono pairings, decorative chips) are explicitly rejected. Brand colors come from the project logo: Johnzon blue #0080b5 and Apache brown #a8692b
 
 ## Evidence on Hand
 
