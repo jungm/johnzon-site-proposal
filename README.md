@@ -27,8 +27,10 @@ Both previews build the `johnzon-site` module in the Johnzon repository.
 
 After pushing either branch, run **Preview Johnzon site on GitHub Pages**
 from this repository's Actions tab. A push to `main` here also refreshes
-both previews. Each run records both commits in its job summary and includes
-Javadoc from the release shared by both branches.
+both previews. Each run selects the latest stable 2.x and 1.x versions from
+[Apache downloads](https://downloads.apache.org/johnzon/), builds the Javadoc
+from the corresponding 2.x tag and records both versions and commits in its
+job summary. The previews share the same selection for the entire build.
 
 The original Hugo prototype remains here for comparison. The following
 instructions apply to that prototype.

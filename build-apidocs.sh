@@ -15,7 +15,7 @@
 # KIND, either express or implied.  See the License for the
 # specific language governing permissions and limitations
 # under the License.
-# The preview workflow supplies the JBake release. Local Hugo builds use hugo.toml.
+# The preview workflow supplies the published 2.x release. Local Hugo builds use hugo.toml.
 set -euo pipefail
 
 cd "$(dirname "$0")"

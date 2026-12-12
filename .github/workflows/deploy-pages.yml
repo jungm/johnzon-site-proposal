@@ -65,13 +65,14 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      - name: Read release version
+      - name: Resolve published Johnzon releases
         id: version
         run: |
-          version=$(sed -n 's/^release=//p' johnzon/johnzon-site/src/main/jbake/jbake.properties)
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          grep -Fxq "release=$version" simple/johnzon-site/src/main/site/site.properties
+          releases=$(simple/johnzon-site/releases.sh)
+          [[ "$releases" =~ ^2\.[0-9]+\.[0-9]+\ 1\.[0-9]+\.[0-9]+$ ]]
+          echo "JOHNZON_RELEASES=$releases" >> "$GITHUB_ENV"
+          echo "version=${releases%% *}" >> "$GITHUB_OUTPUT"
+          echo "Published releases · $releases" >> "$GITHUB_STEP_SUMMARY"
           echo "JBake · jungm/johnzon@$(git -C johnzon rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
           echo "AsciidoctorJ · jungm/johnzon@$(git -C simple rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
 
@@ -100,7 +101,10 @@ jobs:
             cd johnzon-site/target/site
             cp -R "$GITHUB_WORKSPACE/static/apidocs" apidocs
             test -s apidocs/index.html
-            test -s index.html
+            grep -Fq "Download ${JOHNZON_RELEASES%% *}" index.html
+            for version in $JOHNZON_RELEASES; do
+              grep -Fq "johnzon-$version-source-release.zip" download/index.html
+            done
             grep -q 'java.util.UUID' docs/mapper/index.html
             grep -q '#built-in-converters' search.json
             jq -r --arg base "${SITE_PATH}/$2" \
