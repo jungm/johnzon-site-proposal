@@ -30,16 +30,14 @@
 </dependency>` . site.Params.version) }}
     </p>
     {{ end }}
-    {{ if gt (len .TableOfContents) 60 }}
-    <details class="toc">
-      <summary>On this page</summary>
-      {{ .TableOfContents }}
-    </details>
-    {{ end }}
     {{ .Content }}
     {{ with .PrevInSection }}
     <p class="next-link"><a href="{{ .RelPermalink }}">{{ .Title }} {{ partial "icon.html" "arrow" }}</a></p>
     {{ end }}
   </article>
+  <aside class="section-links" aria-label="On this page">
+    <strong>On this page</strong>
+    {{ .TableOfContents }}
+  </aside>
 </div>
 {{ end }}

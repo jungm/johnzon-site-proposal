@@ -19,9 +19,10 @@
 <ul class="modules">
   {{ range (site.GetPage "/docs").Pages.ByWeight }}
   <li><a href="{{ .RelPermalink }}">
-    <strong>{{ .Title }} {{ partial "icon.html" "arrow" }}</strong>
+    <strong>{{ partial "icon.html" .Params.short }} {{ .Title }}</strong>
     <span>{{ .Description }}</span>
-    {{ with .Params.artifact }}<code>{{ . }}</code>{{ end }}
+    <code>{{ .Params.artifact | default "Multiple artifacts" }}</code>
+    {{ partial "icon.html" "arrow" }}
   </a></li>
   {{ end }}
 </ul>

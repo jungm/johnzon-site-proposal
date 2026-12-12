@@ -3,16 +3,19 @@ name: Apache Johnzon
 description: A light documentation site for Java developers using Johnzon.
 colors:
   page: "#ffffff"
-  background: "#f4f9fc"
-  ink: "#0c2346"
-  body: "#374c66"
+  background: "#eff6ff"
+  night: "#071b32"
+  java: "#ffac68"
+  json: "#56cdfd"
+  ink: "#0b1c38"
+  body: "#374b66"
   johnzon: "#0080b5"
-  action: "#006fa3"
-  border: "#d7e2ee"
+  action: "#0063d8"
+  border: "#dce5ef"
 typography:
   display:
-    fontFamily: "Open Sans, Helvetica, Arial, sans-serif"
-    fontWeight: 700
+    fontFamily: "DM Sans, Open Sans, sans-serif"
+    fontWeight: 680
   body:
     fontFamily: "Open Sans, Helvetica, Arial, sans-serif"
     fontSize: "1rem"
@@ -45,21 +48,24 @@ typography:
 
 ## Identity
 
-Keep the original Johnzon logo on the homepage. Use `static/img/johnzon_logo.png`
-at its natural aspect ratio on white. The header pairs the Apache feather with
-the project name so it remains legible at navigation size.
+The original Johnzon logo links to the homepage from every page. Display
+`static/img/johnzon_logo.png` on white at its natural aspect ratio. The two line patterns on
+the homepage echo the copper and blue of the wordmark. Keep the middle of
+the drawing clear so the heading and actions remain legible.
 
-Use Johnzon blue for the name and a darker blue for links and primary actions.
-Body copy uses Open Sans at 16px with a 1.65 line height. Use the system
+Use DM Sans for headings, navigation and buttons. Body copy uses Open Sans at 16px with a 1.65 line height. Use the system
 monospace stack for code and artifact coordinates. The CSS variables in
 `assets/css/main.css` define the palette and page gutters.
 
 ## Homepage
 
-Give readers the supported specification versions and direct links to setup
-and downloads. Show the API choice beside the build example on wide screens
-and above it on phones. Changing the API should preserve the selected format.
-The copy button always acts on the visible example.
+Show a Java class and its JSON representation together. The switches change
+the JSON and the complete Java example. Keep the model visible as a point
+of comparison. On narrow screens the JSON follows the class.
+
+Keep the installation instructions, module list and compatibility table
+within reach of the chapter links. Changing the API should preserve the
+selected build format. The copy button acts on the visible example.
 
 List modules in documentation order. Give each a one-sentence description
 of the task it handles. Keep version compatibility in the shared table so
@@ -67,7 +73,8 @@ the homepage and getting started guide agree.
 
 ## Documentation
 
-Keep the sidebar visible on wide screens. On small screens, put the module
+On wide screens, place the module list to the left of the article and the
+section links to the right. The current section follows the reader as they scroll. On small screens, put the module
 links in the documentation menu. Code and wide tables scroll within their
 own containers. Place copy controls outside the code so they never cover it.
 
@@ -79,6 +86,6 @@ Johnzon repository. When behavior changed, name the affected versions.
 ## Checks
 
 Build with a root URL and a project subpath. Check keyboard navigation,
-both API choices, all three example formats and clipboard fallback.
+search by heading and property, both API choices, all three example formats and clipboard fallback.
 Check the phone layout at 320px and verify that long properties, Maven
 coordinates and download filenames remain accessible.

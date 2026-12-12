@@ -17,40 +17,53 @@
   under the License.
 */}}
 {{ define "main" }}
-<section class="hero container">
-  <div>
-    <h1>Apache <span>Johnzon</span><sup>™</sup></h1>
-    <p>Read and write JSON in Java with Jakarta JSON Processing
-      <a href="https://jakarta.ee/specifications/jsonp/2.1/">({{ site.Params.jsonp }})</a> and JSON Binding
-      <a href="https://jakarta.ee/specifications/jsonb/3.0/">({{ site.Params.jsonb }})</a>.</p>
-    <div class="hero-actions">
-      <a class="btn" href="{{ "docs/" | relURL }}">Get started {{ partial "icon.html" "arrow" }}</a>
-      <a class="btn secondary" href="{{ "download/" | relURL }}">{{ partial "icon.html" "download" }} Download {{ site.Params.version }}</a>
+<section class="intro">
+  <div class="intro-title">
+    <div class="currents" aria-hidden="true">{{ partialCached "currents.html" . }}</div>
+    <div class="container">
+      <h1 aria-label="Java to JSON and back">Java
+        <svg viewBox="0 0 124 86" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="#ffac68" d="M12 27h100L90 6"/>
+          <path stroke="#56cdfd" d="M112 59H12l22 21"/>
+        </svg>
+        JSON</h1>
+      <p>Apache Johnzon<sup>™</sup> implements Jakarta JSON Binding
+        <a href="https://jakarta.ee/specifications/jsonb/3.0/">({{ site.Params.jsonb }})</a>
+        and JSON Processing <a href="https://jakarta.ee/specifications/jsonp/2.1/">({{ site.Params.jsonp }})</a>.</p>
+      <div class="intro-actions">
+        <a class="btn" href="#quickstart">Get started {{ partial "icon.html" "arrow" }}</a>
+        <a class="release" href="{{ "download/" | relURL }}">{{ partial "icon.html" "download" }} Download {{ site.Params.version }}</a>
+      </div>
     </div>
   </div>
-  <img class="hero-logo" src="{{ "img/johnzon_logo.png" | relURL }}" width="367" height="233" fetchpriority="high" alt="">
+  <div class="container">
+    {{ partial "binding.html" . }}
+  </div>
 </section>
-
-<section id="quickstart">
-  <div class="container setup">
-    <div>
-      <h2>Quick start</h2>
-      <p>Add Johnzon to a standalone Java project.</p>
+<div class="container handbook">
+  <nav class="chapter-nav" aria-label="Johnzon reference">
+    <a href="#quickstart">Installation</a>
+    <a href="#modules">Modules</a>
+    <a href="#versions">Compatibility</a>
+    <a href="{{ strings.TrimPrefix "/" site.Params.javadoc | relURL }}">Javadoc {{ partial "icon.html" "external" }}</a>
+  </nav>
+  <div class="chapters">
+    <section id="quickstart" class="setup">
+      <h2>Installation</h2>
+      <p>Choose an API and add the dependencies to your build.</p>
       {{ partial "selector.html" . }}
+      {{ partial "examples.html" . }}
       <a class="more" href="{{ "docs/" | relURL }}">Read the setup guide {{ partial "icon.html" "arrow" }}</a>
-    </div>
-    {{ partial "examples.html" . }}
+    </section>
+    <section id="modules">
+      <h2>Modules</h2>
+      {{ partial "modules.html" . }}
+    </section>
+    <section id="versions">
+      <h2>Version compatibility</h2>
+      {{ partial "versions.html" . }}
+      <a class="more" href="{{ "download/" | relURL }}">Downloads and signatures {{ partial "icon.html" "arrow" }}</a>
+    </section>
   </div>
-</section>
-
-<section class="container overview" id="modules">
-  <h2>Modules</h2>
-  {{ partial "modules.html" . }}
-</section>
-
-<section class="container overview" id="versions">
-  <h2>Version compatibility</h2>
-  {{ partial "versions.html" . }}
-  <a class="more" href="{{ "download/" | relURL }}">Downloads and signatures {{ partial "icon.html" "arrow" }}</a>
-</section>
+</div>
 {{ end }}

@@ -60,7 +60,7 @@ Fully spec-compliant JSON-P 2.1 + JSON-B 3.0 implementation from the ASF, modula
 
 - Name: Apache Johnzon. ASF project — Apache feather/branding requirements and required footer links are binding
 - Keep the original Apache Johnzon logo on the homepage. Use the existing asset in `static/img/johnzon_logo.png`.
-- Keep the site light and use self-hosted Open Sans. Reserve monospace for code and coordinates. Use Johnzon blue for primary actions and keep the original blue and brown in the logo.
+- Keep the guides and code on light backgrounds. Use navy for the homepage introduction and footer, with self-hosted DM Sans and Open Sans. Reserve monospace for code and coordinates. Keep the original blue and brown in the logo.
 
 ## Evidence on Hand
 

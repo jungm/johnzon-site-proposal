@@ -22,8 +22,14 @@
   <button class="docs-toggle" aria-expanded="false" aria-controls="docs-links">Browse documentation {{ partial "icon.html" "menu" }}</button>
   <ul id="docs-links">
     {{ range (slice $docs | append $docs.Pages.ByWeight) }}
-    <li><a href="{{ .RelPermalink }}"{{ if eq $ . }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
+    <li><a href="{{ .RelPermalink }}"{{ if eq $ . }} aria-current="page"{{ end }}>{{ partial "icon.html" (.Params.short | default "guide") }} {{ .Title }}</a></li>
     {{ end }}
     <li class="docs-nav-ext"><a href="{{ strings.TrimPrefix "/" site.Params.javadoc | relURL }}">Javadoc {{ partial "icon.html" "external" }}</a></li>
+    <li class="section-menu">
+      <details>
+        <summary>On this page</summary>
+        {{ replace .TableOfContents "TableOfContents" "section-menu" | safeHTML }}
+      </details>
+    </li>
   </ul>
 </nav>

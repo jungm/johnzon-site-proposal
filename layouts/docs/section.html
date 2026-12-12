@@ -23,5 +23,9 @@
     <h1>{{ .Title }}</h1>
     {{ .Content }}
   </article>
+  <aside class="section-links" aria-label="On this page">
+    <strong>On this page</strong>
+    {{ .TableOfContents }}
+  </aside>
 </div>
 {{ end }}

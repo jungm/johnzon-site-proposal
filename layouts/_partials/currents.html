@@ -1,0 +1,54 @@
+{{/*
+  Licensed to the Apache Software Foundation (ASF) under one
+  or more contributor license agreements.  See the NOTICE file
+  distributed with this work for additional information
+  regarding copyright ownership.  The ASF licenses this file
+  to you under the Apache License, Version 2.0 (the
+  "License"); you may not use this file except in compliance
+  with the License.  You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing,
+  software distributed under the License is distributed on an
+  "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+  KIND, either express or implied.  See the License for the
+  specific language governing permissions and limitations
+  under the License.
+*/}}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 650" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="copper">
+      <stop stop-color="#f57939"/>
+      <stop offset=".38" stop-color="#ffac59"/>
+      <stop offset=".72" stop-color="#ffc589"/>
+      <stop offset="1" stop-color="#fe795c" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="azure">
+      <stop stop-color="#2881ed"/>
+      <stop offset=".45" stop-color="#50efff"/>
+      <stop offset=".73" stop-color="#39b2ff"/>
+      <stop offset="1" stop-color="#46adff" stop-opacity=".25"/>
+    </linearGradient>
+  </defs>
+  {{/* The control points of each strand interpolate between two curves. */}}
+  {{ range $side := slice "copper" "azure" }}
+    <g stroke="url(#{{ $side }})"{{ if eq $side "azure" }} transform="translate(1600 0) scale(-1 1)"{{ end }}>
+      {{ range $i := seq 0 44 }}
+        {{ $t := div $i 44.0 }}
+        {{ $s := mul $t $t }}
+        <path opacity="{{ add .32 (mul .6 $t) }}" d="M-40 {{ add 34 (mul 240 $t) }}
+          C{{ add 148 (mul 82 $s) }} {{ add 40 (mul 310 $t) }},
+           {{ sub 160 (mul 90 $t) }} {{ sub 415 (mul 272 $s) }},
+           {{ add 302 (mul 24 $t) }} {{ sub 386 (mul 105 $s) }}
+          S{{ add 475 (mul 65 $s) }} {{ add 286 (mul 335 $t) }},
+           722 534"/>
+      {{ end }}
+      <g opacity=".34" stroke-width=".8">
+        {{ range $i := seq 0 16 }}
+          <path d="M-40 {{ add 450 (mul 14 $i) }} C216 {{ sub 214 (mul 14 $i) }} 360 {{ add 85 (mul 17 $i) }} 630 575"/>
+        {{ end }}
+      </g>
+    </g>
+  {{ end }}
+</svg>

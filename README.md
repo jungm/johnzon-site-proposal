@@ -41,6 +41,15 @@ The homepage and getting started guide share the API selector and snippets in
 The module list uses the descriptions and weights in the documentation front matter.
 See [DESIGN.md](DESIGN.md) for layout and writing conventions.
 
+The homepage JSON-B example lives in `layouts/_partials/binding.html`.
+Hugo renders all four combinations of naming and null handling at build time.
+When changing the model, update the sample JSON and check each combination
+against the release by running the corresponding full Java example.
+
+Search uses a static index of headings and text from the guides and project pages.
+Hugo generates the index in `layouts/_partials/search.html`. The browser fetches
+it when the reader opens search. Press `/` to open it and Escape to close it.
+
 ## Building
 
 ```console
@@ -64,5 +73,5 @@ publishing so `/apidocs/` is part of the output.
 ## Licensing
 
 The site itself is licensed under the Apache License, Version 2.0 (see `LICENSE`).
-The site serves Open Sans locally. Its [SIL Open Font License](static/fonts/OFL.txt)
-is distributed alongside the font files.
+The site serves [Open Sans](static/fonts/OFL.txt) and [DM Sans](static/fonts/OFL-DM-Sans.txt)
+locally. Each font’s SIL Open Font License is distributed alongside its files.
