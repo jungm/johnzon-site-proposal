@@ -16,10 +16,18 @@
   specific language governing permissions and limitations
   under the License.
 -->
-# Apache Johnzon website
+# Apache Johnzon website proposal
 
-Source of the [johnzon.apache.org](https://johnzon.apache.org/) website, built with
-[Hugo](https://gohugo.io/). It replaces the former maven-site-plugin generated site.
+The [live preview](https://jungm.github.io/johnzon-site-proposal/) builds
+the [JBake module on the Johnzon fork](https://github.com/jungm/johnzon/tree/feature/jbake-site/johnzon-site).
+Edit that branch to change the preview. After pushing it, run **Preview Johnzon
+site on GitHub Pages** from the Actions tab of this repository. A push to
+`main` here also refreshes the preview. Each run records the Johnzon commit
+in its job summary and includes Javadoc from the release named in
+`jbake.properties`.
+
+The original Hugo prototype remains here for comparison. The following
+instructions apply to that prototype.
 
 ## Editing content
 
@@ -57,7 +65,7 @@ hugo server    # live preview at http://localhost:1313/
 hugo build     # static output in public/
 ```
 
-The GitHub Pages build uses Hugo 0.154.5. The standard edition is sufficient.
+The prototype used Hugo 0.154.5. The standard edition is sufficient.
 
 ## Javadoc
 
@@ -65,7 +73,7 @@ The GitHub Pages build uses Hugo 0.154.5. The standard edition is sufficient.
 `hugo.toml`, runs `mvn javadoc:aggregate` on it and copies the result to
 `static/apidocs/` (gitignored). Hugo then publishes it as `/apidocs/`.
 
-## Publishing
+## Building a standalone Hugo archive
 
 The generated `public/` directory is what gets published. Run `./build-apidocs.sh` before
 publishing so `/apidocs/` is part of the output.

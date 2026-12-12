@@ -15,9 +15,8 @@
 # specific language governing permissions and limitations
 # under the License.
 
-# Temporary preview deployment to GitHub Pages, used to propose the new site
-# to the project. Not the production publishing setup.
-name: Deploy to GitHub Pages
+# Temporary preview of the in-repository Johnzon website.
+name: Preview Johnzon site on GitHub Pages
 
 on:
   push:
@@ -26,8 +25,7 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  pages: read
 
 concurrency:
   group: pages
@@ -38,15 +36,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '0.154.5'
+          persist-credentials: false
+
+      - name: Check out the Johnzon proof of concept
+        uses: actions/checkout@v4
+        with:
+          repository: jungm/johnzon
+          ref: feature/jbake-site
+          path: johnzon
+          persist-credentials: false
 
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
+          cache: maven
 
       - name: Configure Pages
         id: pages
@@ -54,7 +59,11 @@ jobs:
 
       - name: Read release version
         id: version
-        run: echo "version=$(sed -n 's/^[[:space:]]*version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' hugo.toml | head -1)" >> "$GITHUB_OUTPUT"
+        run: |
+          version=$(sed -n 's/^release=//p' johnzon/johnzon-site/src/main/jbake/jbake.properties)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Previewing jungm/johnzon@$(git -C johnzon rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
 
       # The Javadoc build only depends on the released Johnzon tag, so the
       # finished apidocs can be cached per version and the Maven build skipped.
@@ -67,18 +76,32 @@ jobs:
 
       - name: Build Javadoc (static/apidocs)
         if: steps.apidocs-cache.outputs.cache-hit != 'true'
-        run: ./build-apidocs.sh
+        run: ./build-apidocs.sh "${{ steps.version.outputs.version }}"
 
       - name: Build site
-        run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+        working-directory: johnzon
+        env:
+          SITE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          mvn -B -ntp -pl johnzon-site -am -DskipTests clean verify \
+            "-Dsite.path=${SITE_PATH}/" -Dsite.javadoc=/apidocs/index.html
+          cd johnzon-site/target/site
+          cp -R "$GITHUB_WORKSPACE/static/apidocs" apidocs
+          test -s apidocs/index.html
+          test -s index.html
+          grep -q 'java.util.UUID' docs/mapper/index.html
+          grep -q '#built-in-converters' search.json
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: johnzon/johnzon-site/target/site
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -15,13 +15,12 @@
 # KIND, either express or implied.  See the License for the
 # specific language governing permissions and limitations
 # under the License.
-# Builds the aggregated Javadoc for the release version configured in hugo.toml
-# and places it in static/apidocs/, where Hugo publishes it as /apidocs/.
+# The preview workflow supplies the JBake release. Local Hugo builds use hugo.toml.
 set -euo pipefail
 
 cd "$(dirname "$0")"
 
-VERSION=$(sed -n 's/^[[:space:]]*version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' hugo.toml | head -1)
+VERSION=${1:-$(sed -n 's/^[[:space:]]*version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' hugo.toml | head -1)}
 if [ -z "$VERSION" ]; then
   echo "error: could not read params.version from hugo.toml" >&2
   exit 1
