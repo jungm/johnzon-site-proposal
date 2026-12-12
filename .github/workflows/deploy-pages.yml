@@ -39,12 +39,20 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check out the Johnzon proof of concept
+      - name: Check out the JBake module
         uses: actions/checkout@v4
         with:
           repository: jungm/johnzon
           ref: feature/jbake-site
           path: johnzon
+          persist-credentials: false
+
+      - name: Check out the AsciidoctorJ module
+        uses: actions/checkout@v4
+        with:
+          repository: jungm/johnzon
+          ref: feature/asciidoctor-site
+          path: simple
           persist-credentials: false
 
       - uses: actions/setup-java@v5
@@ -63,7 +71,9 @@ jobs:
           version=$(sed -n 's/^release=//p' johnzon/johnzon-site/src/main/jbake/jbake.properties)
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "Previewing jungm/johnzon@$(git -C johnzon rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          grep -Fxq "release=$version" simple/johnzon-site/src/main/site/site.properties
+          echo "JBake · jungm/johnzon@$(git -C johnzon rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          echo "AsciidoctorJ · jungm/johnzon@$(git -C simple rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
 
       # The Javadoc build only depends on the released Johnzon tag, so the
       # finished apidocs can be cached per version and the Maven build skipped.
@@ -78,19 +88,29 @@ jobs:
         if: steps.apidocs-cache.outputs.cache-hit != 'true'
         run: ./build-apidocs.sh "${{ steps.version.outputs.version }}"
 
-      - name: Build site
-        working-directory: johnzon
+      - name: Build both previews
         env:
           SITE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
-          mvn -B -ntp -pl johnzon-site -am -DskipTests clean verify \
-            "-Dsite.path=${SITE_PATH}/" -Dsite.javadoc=/apidocs/index.html
-          cd johnzon-site/target/site
-          cp -R "$GITHUB_WORKSPACE/static/apidocs" apidocs
-          test -s apidocs/index.html
-          test -s index.html
-          grep -q 'java.util.UUID' docs/mapper/index.html
-          grep -q '#built-in-converters' search.json
+          build_site() (
+            set -e
+            cd "$1"
+            mvn -B -ntp -pl johnzon-site -am -DskipTests clean verify \
+              "-Dsite.path=${SITE_PATH}/$2" -Dsite.javadoc=/apidocs/index.html
+            cd johnzon-site/target/site
+            cp -R "$GITHUB_WORKSPACE/static/apidocs" apidocs
+            test -s apidocs/index.html
+            test -s index.html
+            grep -q 'java.util.UUID' docs/mapper/index.html
+            grep -q '#built-in-converters' search.json
+            jq -r --arg base "${SITE_PATH}/$2" \
+              '.[] | [(.url | ltrimstr($base)), .title] | @tsv' search.json \
+              | sort > "$RUNNER_TEMP/$1-sections"
+          )
+          build_site johnzon ""
+          build_site simple java/
+          diff -u "$RUNNER_TEMP/johnzon-sections" "$RUNNER_TEMP/simple-sections"
+          mv simple/johnzon-site/target/site johnzon/johnzon-site/target/site/java
 
       - uses: actions/upload-pages-artifact@v3
         with:

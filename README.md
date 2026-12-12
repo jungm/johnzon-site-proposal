@@ -18,13 +18,17 @@
 -->
 # Apache Johnzon website proposal
 
-The [live preview](https://jungm.github.io/johnzon-site-proposal/) builds
-the [JBake module on the Johnzon fork](https://github.com/jungm/johnzon/tree/feature/jbake-site/johnzon-site).
-Edit that branch to change the preview. After pushing it, run **Preview Johnzon
-site on GitHub Pages** from the Actions tab of this repository. A push to
-`main` here also refreshes the preview. Each run records the Johnzon commit
-in its job summary and includes Javadoc from the release named in
-`jbake.properties`.
+Both previews build the `johnzon-site` module in the Johnzon repository.
+
+| Preview | Source |
+| --- | --- |
+| [AsciidoctorJ and FreeMarker](https://jungm.github.io/johnzon-site-proposal/java/) | [feature/asciidoctor-site](https://github.com/jungm/johnzon/tree/feature/asciidoctor-site/johnzon-site) |
+| [JBake](https://jungm.github.io/johnzon-site-proposal/) | [feature/jbake-site](https://github.com/jungm/johnzon/tree/feature/jbake-site/johnzon-site) |
+
+After pushing either branch, run **Preview Johnzon site on GitHub Pages**
+from this repository's Actions tab. A push to `main` here also refreshes
+both previews. Each run records both commits in its job summary and includes
+Javadoc from the release shared by both branches.
 
 The original Hugo prototype remains here for comparison. The following
 instructions apply to that prototype.
