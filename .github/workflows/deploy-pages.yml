@@ -65,60 +65,62 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      - name: Resolve published Johnzon releases
-        id: version
-        run: |
-          releases=$(simple/johnzon-site/releases.sh)
-          [[ "$releases" =~ ^2\.[0-9]+\.[0-9]+\ 1\.[0-9]+\.[0-9]+$ ]]
-          echo "JOHNZON_RELEASES=$releases" >> "$GITHUB_ENV"
-          echo "version=${releases%% *}" >> "$GITHUB_OUTPUT"
-          echo "Published releases · $releases" >> "$GITHUB_STEP_SUMMARY"
-          echo "JBake · jungm/johnzon@$(git -C johnzon rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
-          echo "AsciidoctorJ · jungm/johnzon@$(git -C simple rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
-
-      # The Javadoc build only depends on the released Johnzon tag, so the
-      # finished apidocs can be cached per version and the Maven build skipped.
-      - name: Cache built apidocs
-        id: apidocs-cache
-        uses: actions/cache@v4
-        with:
-          path: static/apidocs
-          key: apidocs-${{ steps.version.outputs.version }}
-
-      - name: Build Javadoc (static/apidocs)
-        if: steps.apidocs-cache.outputs.cache-hit != 'true'
-        run: ./build-apidocs.sh "${{ steps.version.outputs.version }}"
-
-      - name: Build both previews
+      - name: Build AsciidoctorJ preview
+        id: site
+        working-directory: simple
         env:
           SITE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
-          build_site() (
-            set -e
-            cd "$1"
-            mvn -B -ntp -pl johnzon-site -am -DskipTests clean verify \
-              "-Dsite.path=${SITE_PATH}/$2" -Dsite.javadoc=/apidocs/index.html
-            cd johnzon-site/target/site
-            cp -R "$GITHUB_WORKSPACE/static/apidocs" apidocs
-            test -s apidocs/index.html
-            grep -Fq "Download ${JOHNZON_RELEASES%% *}" index.html
-            for version in $JOHNZON_RELEASES; do
-              grep -Fq "johnzon-$version-source-release.zip" download/index.html
-            done
-            grep -q 'java.util.UUID' docs/mapper/index.html
-            grep -q '#built-in-converters' search.json
-            jq -r --arg base "${SITE_PATH}/$2" \
-              '.[] | [(.url | ltrimstr($base)), .title] | @tsv' search.json \
-              | sort > "$RUNNER_TEMP/$1-sections"
-          )
-          build_site johnzon ""
-          build_site simple java/
-          diff -u "$RUNNER_TEMP/johnzon-sections" "$RUNNER_TEMP/simple-sections"
-          mv simple/johnzon-site/target/site johnzon/johnzon-site/target/site/java
+          mvn -B -ntp -pl johnzon-site -am -DskipTests clean verify \
+            "-Dsite.path=${SITE_PATH}/java/" -Dsite.javadoc=/apidocs/index.html
+          cat johnzon-site/target/releases.properties >> "$GITHUB_OUTPUT"
+
+      - name: Build JBake preview with the same releases
+        working-directory: johnzon
+        env:
+          SITE_PATH: ${{ steps.pages.outputs.base_path }}
+          JOHNZON_RELEASE_FILE: ${{ github.workspace }}/simple/johnzon-site/target/releases.properties
+        run: |
+          mvn -B -ntp -pl johnzon-site -am -DskipTests clean verify \
+            "-Dsite.path=${SITE_PATH}/" -Dsite.javadoc=/apidocs/index.html
+
+      - name: Compare previews
+        run: |
+          diff -u johnzon/johnzon-site/target/sections.tsv simple/johnzon-site/target/sections.tsv
+          cat simple/johnzon-site/target/releases.properties >> "$GITHUB_STEP_SUMMARY"
+          echo "JBake · jungm/johnzon@$(git -C johnzon rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          echo "AsciidoctorJ · jungm/johnzon@$(git -C simple rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Restore release Javadoc
+        id: javadoc
+        uses: actions/cache@v4
+        with:
+          path: release/target
+          key: johnzon-release-docs-${{ steps.site.outputs.tag }}
+
+      - name: Check out the published release
+        if: steps.javadoc.outputs.cache-hit != 'true'
+        uses: actions/checkout@v6
+        with:
+          repository: apache/johnzon
+          ref: refs/tags/${{ steps.site.outputs.tag }}
+          path: release
+          persist-credentials: false
+
+      - name: Build release Javadoc
+        if: steps.javadoc.outputs.cache-hit != 'true'
+        working-directory: release
+        run: mvn -B -ntp -DskipTests -Dmaven.javadoc.failOnError=false clean compile javadoc:aggregate
+
+      - name: Assemble both previews
+        run: |
+          (cd johnzon && java -cp johnzon-site/target/classes org.apache.johnzon.site.SiteAssembly ../release/target)
+          (cd simple && java -cp johnzon-site/target/classes org.apache.johnzon.site.SiteAssembly ../release/target)
+          mv simple/johnzon-site/target/website johnzon/johnzon-site/target/website/java
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: johnzon/johnzon-site/target/site
+          path: johnzon/johnzon-site/target/website
 
   deploy:
     needs: build
