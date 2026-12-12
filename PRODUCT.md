@@ -45,7 +45,7 @@ Fully spec-compliant JSON-P 2.1 + JSON-B 3.0 implementation from the ASF, modula
 - Site rebuilt from scratch, replacing the Maven-site-plugin (fluido skin) generated site at https://svn.apache.org/repos/asf/johnzon/site/publish/
 - Current content of record: one large index.html (user guide: modules, Maven coordinates, factory configuration properties, code examples), download.html, security.html, mailing-lists.html, changelog, apidocs/
 - Modules: johnzon-core (JSON-P impl), johnzon-mapper, johnzon-jsonb, johnzon-jaxrs, johnzon-websocket; also johnzon-jsonp-strict (historical note: removed in 2.0.x, core is compliant by default)
-- Current version lines: 2.x (jakarta namespace, latest release 2.2.0); 1.3.x maintenance line (javax namespace, latest 1.3.0); 1.2.x additionally published with a jakarta classifier via bytecode transformation
+- Current version lines: 2.x (jakarta namespace, latest release 2.2.0); 1.3.x maintenance line (javax namespace, latest 1.3.1); 1.2.x additionally published with a jakarta classifier via bytecode transformation
 - ASF requirements apply: Apache branding, links to ASF (license, sponsorship, security, privacy), trademark attribution
 
 ## Capabilities and Constraints
@@ -59,8 +59,8 @@ Fully spec-compliant JSON-P 2.1 + JSON-B 3.0 implementation from the ASF, modula
 ## Brand Commitments
 
 - Name: Apache Johnzon. ASF project — Apache feather/branding requirements and required footer links are binding
-- Existing logo assets in current site (images/) may be reused or redrawn; no other binding visual identity
-- Standing preference: the site follows the ASF project-site canon played straight, at the craft level of Apache Camel and Apache Kafka — light-only white ground, Open Sans, mono confined to code, near-square corners, no badge/chip decoration. Distinctive "AI-editorial" visual worlds (dark editor themes, serif+mono pairings, decorative chips) are explicitly rejected. Brand colors come from the project logo: Johnzon blue #0080b5 and Apache brown #a8692b
+- Keep the original Apache Johnzon logo on the homepage. Use the existing asset in `static/img/johnzon_logo.png`.
+- Keep the site light and use self-hosted Open Sans. Reserve monospace for code and coordinates. Use Johnzon blue for primary actions and keep the original blue and brown in the logo.
 
 ## Evidence on Hand
 

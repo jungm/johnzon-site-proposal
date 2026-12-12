@@ -18,13 +18,12 @@
 */}}
 {{ $docs := site.GetPage "/docs" }}
 <nav class="docs-nav" aria-label="Documentation">
-  <p class="docs-nav-root"><a href="{{ "docs/" | relURL }}"{{ if eq . $docs }} aria-current="page"{{ end }}>Documentation</a></p>
-  <ul>
-    {{ range $docs.Pages.ByWeight }}
-    <li>
-      <a href="{{ .RelPermalink }}"{{ if eq $ . }} aria-current="page"{{ end }}>{{ .Title }}</a>
-    </li>
+  <p class="docs-nav-root">Documentation</p>
+  <button class="docs-toggle" aria-expanded="false" aria-controls="docs-links">Browse documentation {{ partial "icon.html" "menu" }}</button>
+  <ul id="docs-links">
+    {{ range (slice $docs | append $docs.Pages.ByWeight) }}
+    <li><a href="{{ .RelPermalink }}"{{ if eq $ . }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
     {{ end }}
-    <li class="docs-nav-ext"><a href="{{ strings.TrimPrefix "/" site.Params.javadoc | relURL }}">Javadoc</a></li>
+    <li class="docs-nav-ext"><a href="{{ strings.TrimPrefix "/" site.Params.javadoc | relURL }}">Javadoc {{ partial "icon.html" "external" }}</a></li>
   </ul>
 </nav>

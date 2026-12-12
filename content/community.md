@@ -21,32 +21,30 @@ description: "Mailing lists, issue tracker and source code for Apache Johnzon."
   under the License.
 -->
 
-Apache Johnzon is developed in the open by the Apache Software Foundation. Questions,
-bug reports and patches are all welcome.
+## Ask a question
+
+Email [dev@johnzon.apache.org](mailto:dev@johnzon.apache.org) for help with
+Johnzon or to discuss a change. Include the Johnzon and Java versions you use
+and a short example if you can.
 
 ## Mailing lists
 
-The developer list is the place for questions about using Johnzon, discussing changes
-and following releases.
-
-| List | Post | Subscribe | Unsubscribe | Archive |
-|------|------|-----------|-------------|---------|
-| dev | [dev@johnzon.apache.org](mailto:dev@johnzon.apache.org) | [subscribe](mailto:dev-subscribe@johnzon.apache.org) | [unsubscribe](mailto:dev-unsubscribe@johnzon.apache.org) | [lists.apache.org](https://lists.apache.org/list.html?dev@johnzon.apache.org) |
-| commits | [commits@johnzon.apache.org](mailto:commits@johnzon.apache.org) | [subscribe](mailto:commits-subscribe@johnzon.apache.org) | [unsubscribe](mailto:commits-unsubscribe@johnzon.apache.org) | [lists.apache.org](https://lists.apache.org/list.html?commits@johnzon.apache.org) |
+| List | What you’ll receive | Membership | Archive |
+|------|------|-----------|---------|
+| [dev](mailto:dev@johnzon.apache.org) | Questions, proposals and releases | [Subscribe](mailto:dev-subscribe@johnzon.apache.org) · [Unsubscribe](mailto:dev-unsubscribe@johnzon.apache.org) | [Read discussions](https://lists.apache.org/list.html?dev@johnzon.apache.org) |
+| [commits](mailto:commits@johnzon.apache.org) | Commit notifications | [Subscribe](mailto:commits-subscribe@johnzon.apache.org) · [Unsubscribe](mailto:commits-unsubscribe@johnzon.apache.org) | [Browse commits](https://lists.apache.org/list.html?commits@johnzon.apache.org) |
 
 ## Issues
 
-Bugs and feature requests live in the
-[JOHNZON project on the ASF Jira](https://issues.apache.org/jira/browse/JOHNZON).
-For undisclosed security vulnerabilities, use the
-[security process](/security/) instead, never the public tracker.
+File bugs and feature requests in [Johnzon’s Jira project](https://issues.apache.org/jira/browse/JOHNZON).
+For bugs, include the steps to reproduce the problem and the result you expected.
+
+[Report potential vulnerabilities privately](/security/) before posting to Jira,
+GitHub or a public mailing list.
 
 ## Source code
 
-Development happens on [GitHub](https://github.com/apache/johnzon), mirrored from the
-canonical ASF repository at
-[gitbox.apache.org/repos/asf/johnzon.git](https://gitbox.apache.org/repos/asf?p=johnzon.git).
-Pull requests are welcome.
+Clone the [GitHub repository](https://github.com/apache/johnzon) and build it with Maven.
 
 ```console
 git clone https://github.com/apache/johnzon.git
@@ -54,8 +52,10 @@ cd johnzon
 mvn clean install
 ```
 
-## More
+Submit changes as a pull request on GitHub. You can also browse the
+[commit history](https://github.com/apache/johnzon/commits),
+[ASF Git repository](https://gitbox.apache.org/repos/asf?p=johnzon.git)
+and [Javadoc](/apidocs/index.html).
 
-- [Javadoc](/apidocs/index.html) for the current release
-- [Changelog](https://github.com/apache/johnzon/commits/master) on GitHub
-- [How the ASF works](https://www.apache.org/foundation/how-it-works.html)
+[How the ASF works](https://www.apache.org/foundation/how-it-works.html) explains how
+Apache projects make decisions and elect committers.

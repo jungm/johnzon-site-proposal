@@ -3,7 +3,7 @@ title: Mapper
 short: mapper
 weight: 20
 artifact: johnzon-mapper
-description: "Johnzon's object mapper: map Java objects to JSON and back over any JSON-P implementation."
+description: "Control field access, property names and type conversions."
 ---
 <!--
   Licensed to the Apache Software Foundation (ASF) under one
@@ -24,78 +24,58 @@ description: "Johnzon's object mapper: map Java objects to JSON and back over an
   under the License.
 -->
 
-`johnzon-mapper` maps Java objects to JSON and back, on top of whichever JSON Processing
-implementation you choose:
+Use `MapperBuilder` when you need control over how Johnzon reads and writes
+Java properties. The mapper works with any JSON-P implementation. For the
+standard Jakarta binding API, see [JSON-B](/docs/jsonb/).
 
 ```java
-final MySuperObject object = createObject();
+public class Book {
+    public String title;
+    public int year;
+}
+```
 
+```java
+String input = "{\"title\":\"Dune\",\"year\":1965}";
 try (Mapper mapper = new MapperBuilder().build()) {
-    mapper.writeObject(object, outputStream);
-
-    final MySuperObject otherObject = mapper.readObject(inputStream, MySuperObject.class);
+    Book book = mapper.readObject(input, Book.class);
+    System.out.println(mapper.writeObjectAsString(book));
 }
 ```
 
-The mapper uses a direct Java-to-JSON representation. This bean:
-
-```java
-public class MyModel {
-  private int id;
-  private String name;
-
-  // getters/setters
-}
-```
-
-maps to:
-
-```json
-{
-  "id": 1234,
-  "name": "Johnzon doc"
-}
-```
-
-Customization happens either directly on the `MapperBuilder` or through annotations.
+Configure the mapper once with `MapperBuilder`, or annotate individual properties.
 
 ## Annotations
 
 ### @JohnzonIgnore
 
-Ignores a field, optionally only up to some version when the mapper has one:
+Apply `@JohnzonIgnore` to omit a property. Set `minVersion` to include it
+starting with a particular mapper version. Here, versions 1 and 2 omit
+`edition`, and version 3 includes it.
 
 ```java
-public class MyModel {
-  @JohnzonIgnore
-  private String name;
+public class Book {
+    public String title;
 
-  // getters/setters
-}
-```
+    @JohnzonIgnore
+    public String internalNote;
 
-To serialize `name` from version 3 on but ignore it for versions 1 and 2:
-
-```java
-public class MyModel {
-  @JohnzonIgnore(minVersion = 3)
-  private String name;
-
-  // getters/setters
+    @JohnzonIgnore(minVersion = 3)
+    public int edition;
 }
 ```
 
 ### @JohnzonConverter
 
-Converters handle advanced mapping between Java and JSON. The types are:
+Choose the converter by the JSON representation you need.
 
-- `Converter`: maps between Java and JSON based on the string representation
-- `Adapter`: a converter not limited to `String`
-- `ObjectConverter.Reader`: converts JSON to Java at a low level
-- `ObjectConverter.Writer`: converts Java to JSON at a low level
-- `ObjectConverter.Codec`: a `Reader` and `Writer` in one
+- `Converter` converts a Java value to a string and back.
+- `Adapter` converts between two types, including types other than strings.
+- `ObjectConverter.Reader` reads a JSON structure into a Java object.
+- `ObjectConverter.Writer` writes a Java object as JSON.
+- `ObjectConverter.Codec` combines a reader and a writer.
 
-The most common case is a custom date format, which a plain `Converter` covers:
+For example, this converter reads and writes dates in ISO format.
 
 ```java
 public class LocalDateConverter implements Converter<LocalDate> {
@@ -111,60 +91,52 @@ public class LocalDateConverter implements Converter<LocalDate> {
 }
 ```
 
-When you need to modify the structure of the JSON itself (wrapping a value, for
-instance), use a `Reader`/`Writer` or a `Codec`. Register converters globally on the
-`MapperBuilder`, or decorate the field:
+Register the converter on `MapperBuilder` to use it throughout the application,
+or annotate one field.
 
 ```java
-public class MyModel {
-  @JohnzonConverter(LocalDateConverter.class)
-  private LocalDate date;
-
-  // getters/setters
+public class Book {
+    @JohnzonConverter(LocalDateConverter.class)
+    public LocalDate published;
 }
 ```
 
 #### Mapping java.lang.Class
 
-`ClassConverter` is not registered by default: reading a `java.lang.Class` from a
-document lets the document pick which class is loaded, so it must be registered
-explicitly with the classes it is allowed to load. Both allow-lists (exact names and
-name prefixes) default to empty, i.e. any incoming class name is rejected:
+By default, the mapper rejects class names from JSON. Register
+`ClassConverter` explicitly to allow specific classes. Its first argument lists
+exact names and the second lists permitted prefixes. This example allows only
+`com.company.handler.Default`. Johnzon 2.2.0 still supports `addConverter`
+for existing converters, though it marks the method as deprecated.
 
 ```java
 new MapperBuilder()
     .addConverter(Class.class, new ClassConverter(
-        List.of("com.company.handler.Default"),   // allowed class names
-        List.of("com.company.handler.")))         // allowed class name prefixes
+        List.of("com.company.handler.Default"), List.of()))
     .build();
 ```
 
 ### @JohnzonProperty
 
-When the JSON name is not Java-friendly (`_foo`, `foo-bar`, or even `200`),
-`@JohnzonProperty` sets the name to use:
+Use `@JohnzonProperty` when the JSON key differs from the Java name.
 
 ```java
-public class MyModel {
-  @JohnzonProperty("__date")
-  private LocalDate date;
-
-  // getters/setters
+public class Book {
+    @JohnzonProperty("publication-date")
+    public LocalDate publicationDate;
 }
 ```
 
 ### @JohnzonAny
 
-When you don't fully know your model but want to handle all keys, `@JohnzonAny`
-captures and serializes the rest:
+Use `@JohnzonAny` to collect unknown keys as you read a document and write
+them back alongside the named properties. Mark the backing map with
+`@JohnzonIgnore` to avoid writing it twice.
 
 ```java
-public class AnyMe {
-    private String name; // regular serialization for the known 'name' field
+public class Author {
+    private String name;
 
-    /* A TreeMap stores the unknown fields for the @JohnzonAny methods here,
-       but any storage works. @JohnzonIgnore keeps it from being exposed as
-       an actual 'unknownFields' property in JSON. */
     @JohnzonIgnore
     private Map<String, Object> unknownFields = new TreeMap<String, Object>();
 
@@ -190,11 +162,13 @@ public class AnyMe {
 
 ## Access modes
 
-`MapperBuilder` ships several access modes, selected with `setAccessModeName()`:
+Call `MapperBuilder.setAccessModeName()` to choose which members the mapper uses.
 
-- `field`: uses fields and ignores getters/setters
-- `method`: uses getters/setters (a getter without a setter serializes but never reads)
-- `strict-method`: the POJO-convention based default. Like `method`, but collection getters are not used to write
-- `both`: field and method accessors merged
+| Mode | Members |
+|------|---------|
+| `both` (default) | Fields and JavaBean accessors. |
+| `field` | Fields only. |
+| `method` | Getters and setters. The mapper can populate a collection returned by a getter. |
+| `strict-method` | Getters for serialization and setters for deserialization, including collections. |
 
-You can also implement your own access mode.
+For a custom strategy, pass an `AccessMode` to `MapperBuilder.setAccessMode()`.

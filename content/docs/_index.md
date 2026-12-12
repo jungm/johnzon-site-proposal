@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: "How to add Johnzon to your project."
+description: "Add Johnzon with Maven or Gradle and run your first Java example."
 ---
 <!--
   Licensed to the Apache Software Foundation (ASF) under one
@@ -21,49 +21,42 @@ description: "How to add Johnzon to your project."
   under the License.
 -->
 
-Johnzon is modular: you add only the pieces you need. Every artifact lives on Maven Central
-under the groupId `org.apache.johnzon`.
+Use Johnzon 2.x with Java 11 or later and the `jakarta.*` APIs. For projects that still import `javax.json`, see [Choosing a version](#choosing-a-version).
 
-- **Binding objects to JSON?** Use [`johnzon-jsonb`](/docs/jsonb/), the standard Jakarta JSON-B API. It pulls the mapper and the core parser transitively.
-- **Streaming or tree parsing only?** Use [`johnzon-core`](/docs/core/), the Jakarta JSON-P implementation on its own.
-- **JAX-RS services?** Add [`johnzon-jaxrs`](/docs/jaxrs/); it is the default JSON provider in Apache TomEE.
+## Add Johnzon to your build
+
+For a standalone application, paste the Maven entries inside `<dependencies>` in
+`pom.xml`, or add the Gradle block to your build file. Both examples use
+[Maven Central](https://repo.maven.apache.org/maven2/org/apache/johnzon/).
+
+{{< setup >}}
+
+Save the Java example as `Example.java` in your source directory and run its
+`main` method. The JSON-B example writes a book as JSON. The JSON-P example
+reads the title from a JSON object.
 
 ## The API jars
 
-Johnzon implements the Jakarta APIs but does not embed them. Add the API jars with scope
-`provided` when your runtime (an application server such as TomEE) already ships them, or
-`compile` when it does not:
+[JSON-B](/docs/jsonb/) brings in [Mapper](/docs/mapper/) and [Core](/docs/core/).
+The two Jakarta API jars supply the interfaces. If you only need JSON-P, use
+`johnzon-core` with `jakarta.json-api`.
 
-```xml
-<dependency>
-    <groupId>jakarta.json</groupId>
-    <artifactId>jakarta.json-api</artifactId>
-    <version>2.1.3</version>
-    <scope>provided</scope>
-</dependency>
-<dependency>
-    <groupId>jakarta.json.bind</groupId>
-    <artifactId>jakarta.json.bind-api</artifactId>
-    <version>3.0.0</version>
-    <scope>provided</scope>
-</dependency>
-```
+On a Jakarta EE server, check which APIs and providers the server includes.
+For APIs the server supplies, use Maven scope `provided` or Gradle
+`compileOnly`. If the server already supplies Johnzon, omit the corresponding
+implementation jars from the deployment.
 
-> The `jakarta.json-api` jar [hardcodes Parsson as its default JSON-P implementation](https://github.com/jakartaee/jsonp-api/blob/2.1.2/api/src/main/java/jakarta/json/spi/JsonProvider.java#L74-L79).
-> Where standard Java service loading is not possible, this can select the wrong provider.
-> Make sure Johnzon is visible on the classpath through the usual `ServiceLoader` mechanism.
+If Java loads a different JSON-P provider, check that `ServiceLoader` can see
+`johnzon-core`. The [Jakarta JSON-P API](https://github.com/jakartaee/jsonp-api/blob/2.1.2/api/src/main/java/jakarta/json/spi/JsonProvider.java#L74-L79)
+falls back to Parsson when it cannot find a provider.
 
 ## Choosing a version
 
-| Johnzon | Namespace | Implements | Platform |
-|---------|-----------|------------|----------|
-| 2.x | `jakarta.*` | JSON-P 2.1, JSON-B 3.0 | Jakarta EE 10+ |
-| 1.3.x / 1.2.x | `javax.*` | JSON-P 1.1, JSON-B 1.0 | Java EE 8 |
+{{< versions >}}
 
-The 1.2.x artifacts are additionally published with a `jakarta` classifier, produced by
-bytecode transformation, for Jakarta EE 9 environments. See [Download](/download/) for
-release archives, signatures and older lines.
+See [Download](/download/) for release archives and signatures.
 
 ## API reference
 
-The [Javadoc](/apidocs/index.html) for the current release covers all modules.
+The [Javadoc](/apidocs/index.html) lists classes and methods by package.
+For server configuration, see [JAX-RS](/docs/jaxrs/) and [WebSocket](/docs/websocket/).

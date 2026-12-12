@@ -1,0 +1,79 @@
+{{/*
+  Licensed to the Apache Software Foundation (ASF) under one
+  or more contributor license agreements.  See the NOTICE file
+  distributed with this work for additional information
+  regarding copyright ownership.  The ASF licenses this file
+  to you under the Apache License, Version 2.0 (the
+  "License"); you may not use this file except in compliance
+  with the License.  You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing,
+  software distributed under the License is distributed on an
+  "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+  KIND, either express or implied.  See the License for the
+  specific language governing permissions and limitations
+  under the License.
+*/}}
+{{ $v := site.Params.version }}
+{{ $api := "jakarta.json:jakarta.json-api:2.1.3" }}
+{{ $binding := "jakarta.json.bind:jakarta.json.bind-api:3.0.0" }}
+{{ $bindJava := `import jakarta.json.bind.JsonbBuilder;
+import java.util.Map;
+
+class Example {
+    public static void main(String[] args) throws Exception {
+        try (var jsonb = JsonbBuilder.create()) {
+            var book = Map.of("title", "Dune");
+            System.out.println(jsonb.toJson(book));
+            // {"title":"Dune"}
+        }
+    }
+}` }}
+{{ $parseJava := `import jakarta.json.Json;
+import java.io.StringReader;
+
+class Example {
+    public static void main(String[] args) {
+        var input = new StringReader("{\"title\":\"Dune\"}");
+        try (var reader = Json.createReader(input)) {
+            var book = reader.readObject();
+            System.out.println(book.getString("title"));
+            // Dune
+        }
+    }
+}` }}
+<div class="examples">
+  <div class="code-head">
+    <div class="formats" role="group" aria-label="Example">
+      <button type="button" data-format="xml" aria-pressed="true">Maven</button>
+      <button type="button" data-format="kotlin" aria-pressed="false">Gradle</button>
+      <button type="button" data-format="java" aria-pressed="false">Java example</button>
+    </div>
+    {{ partial "copy.html" "" }}
+  </div>
+  {{ range slice "jsonb" "core" }}
+    {{ $deps := slice (printf "org.apache.johnzon:johnzon-%s:%s" . $v) $api }}
+    {{ if eq . "jsonb" }}{{ $deps = $deps | append $binding }}{{ end }}
+    {{ $xml := slice }}
+    {{ $gradle := slice }}
+    {{ range $deps }}
+      {{ $id := split . ":" }}
+      {{ $xml = $xml | append (printf `<dependency>
+  <groupId>%s</groupId>
+  <artifactId>%s</artifactId>
+  <version>%s</version>
+</dependency>` (index $id 0) (index $id 1) (index $id 2)) }}
+      {{ $gradle = $gradle | append (printf `    implementation("%s")` .) }}
+    {{ end }}
+    {{ $examples := dict "xml" (delimit $xml "\n") "kotlin" (printf "dependencies {\n%s\n}" (delimit $gradle "\n")) "java" (cond (eq . "jsonb") $bindJava $parseJava) }}
+    {{ $module := . }}
+    {{ range slice "xml" "kotlin" "java" }}
+      <div data-api="{{ $module }}" data-language="{{ . }}"{{ if or (ne $module "jsonb") (ne . "xml") }} hidden{{ end }}>
+        <noscript><strong>{{ if eq $module "jsonb" }}JSON-B{{ else }}JSON-P{{ end }} · {{ index (dict "xml" "Maven" "kotlin" "Gradle" "java" "Java") . }}</strong></noscript>
+        {{ transform.Highlight (index $examples .) . }}
+      </div>
+    {{ end }}
+  {{ end }}
+</div>

@@ -32,25 +32,7 @@
   <link rel="shortcut icon" href="{{ "favicon.ico" | relURL }}">
 </head>
 <body{{ if .IsHome }} class="home"{{ end }}>
-{{ `<!--
-THESIS: An ASF project site that reads as a native sibling of Camel and Kafka;
-refuses every AI-editorial tell (dark editor world, serif+mono pairing, rounded
-chips and badges) in favor of the foundation's own plain grammar, executed at
-the polish level of the modern ASF sites.
-OWN-WORLD: White ground, Open Sans, mono confined to code; the logo's own brand
-pair — Johnzon blue #0080b5 (actions, links) and Apache brown #a8692b (home
-section headings); near-square corners (2-3px); alternating white/#f5f5f5 bands;
-light #f5f5f5 footer with link columns, feather, and the full trademark block.
-STORY: A Java developer lands, reads the one-sentence spec-compliance definition,
-copies the johnzon-jsonb dependency, and reaches module docs through ordinary
-ASF-style navigation.
-FIRST VIEWPORT: White hero — h1 "Apache Johnzon(tm)" with spec definition left,
-project logo right, Get started (solid blue) + Download buttons under the text.
-FORM: ASF project-site canon, played straight (user-chosen standing exit; peers
-Apache Camel and Apache Kafka; no seed roll).
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish
-review, the verdict, and DESIGN.md
--->` | safeHTML }}
+<a class="skip" href="#main">Skip to content</a>
 {{ partial "header.html" . }}
 <main id="main">
 {{ block "main" . }}{{ end }}

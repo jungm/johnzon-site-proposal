@@ -3,7 +3,7 @@ title: Core (JSON-P)
 short: core
 weight: 10
 artifact: johnzon-core
-description: "The Jakarta JSON Processing (JSON-P 2.1) implementation: streaming parser, generator, tree model."
+description: "Parse and generate JSON streams, build trees and apply patches."
 ---
 <!--
   Licensed to the Apache Software Foundation (ASF) under one
@@ -24,37 +24,58 @@ description: "The Jakarta JSON Processing (JSON-P 2.1) implementation: streaming
   under the License.
 -->
 
-`johnzon-core` is the implementation of the JSON-P 2.1 specification: the streaming
-`JsonParser` and `JsonGenerator`, the `JsonObject`/`JsonArray` tree model, and JSON
-Pointer, Patch and Merge Patch support. Since Johnzon 2.0.x it is JSON-P compliant by
-default.
+Use `JsonReader` and `JsonWriter` to work with a complete JSON object or array.
+For documents too large to keep in memory, use `JsonParser` and `JsonGenerator`
+to process one event at a time. Both APIs are part of JSON-P 2.1.
 
-You will also need the `jakarta.json-api` dependency, see [Getting started](/docs/).
+Add [Johnzon Core and the JSON-P API](/docs/#add-johnzon-to-your-build) to your build.
+This example reads the title without building a tree.
+
+```java
+var input = new StringReader("{\"title\":\"Dune\"}");
+try (var parser = Json.createParser(input)) {
+    while (parser.hasNext()) {
+        if (parser.next() == JsonParser.Event.KEY_NAME
+                && "title".equals(parser.getString())
+                && parser.next() == JsonParser.Event.VALUE_STRING) {
+            System.out.println(parser.getString());
+        }
+    }
+}
+```
 
 ## Factory configuration
 
 ### JsonGeneratorFactory
 
-The generator factory supports the standard properties (for example pretty printing) plus
-Johnzon-specific ones:
+Pass a configuration map to `Json.createGeneratorFactory`. Reuse the factory
+for generators that share the same settings.
+
+```java
+var factory = Json.createGeneratorFactory(Map.of(
+    JsonGenerator.PRETTY_PRINTING, true,
+    "org.apache.johnzon.default-char-buffer-generator", 8192
+));
+```
 
 | Property | Type | Effect |
 |----------|------|--------|
-| `org.apache.johnzon.encoding` | String | Encoding used when converting an `OutputStream` to a `Writer`. |
-| `org.apache.johnzon.buffer-strategy` | String | How char buffers are obtained. Default is a queue/pool strategy; alternatives are `THREAD_LOCAL`, `BY_INSTANCE` (per call, generally slower) and `SINGLETON` (single instance, no overflow support). |
-| `org.apache.johnzon.default-char-buffer-generator` | int | Generator buffer size: work in memory and flush less often. |
-| `org.apache.johnzon.boundedoutputstreamwriter` | int | Buffer size (if > 0, ±2 characters for encoding logic) when converting an `OutputStream` to a `Writer`; enables faster flushing to the underlying stream combined with the generator buffer size. |
+| `org.apache.johnzon.encoding` | String or Charset | Character encoding for output streams. Defaults to UTF-8. |
+| `org.apache.johnzon.buffer-strategy` | String | Reuse buffers from a pool (`QUEUE`, the default), keep one per thread (`THREAD_LOCAL`), allocate per call (`BY_INSTANCE`), or share one buffer (`SINGLETON`). |
+| `org.apache.johnzon.default-char-buffer-generator` | int | Generator buffer length in characters. Must be positive. Defaults to 65,536. |
+| `org.apache.johnzon.boundedoutputstreamwriter` | int | A positive value sets the buffer size for Johnzon’s bounded writer. Otherwise the generator uses `OutputStreamWriter`. |
 
 ## JSON Pointer and `/-`
 
-The JSON Pointer specification reserves `/-` for the *add* operation, where it points
-right after the last element of an array. Johnzon's default implementation extends `/-`
-to *replace*, *remove* and *get* as well, where it points at the last element. That makes it easy to work with the tail of an array.
+Use `/-` to append an element to an array. To read, replace or remove the last
+element, give its numeric index.
 
-On the 1.x line, strict specification behavior could be enforced with the
-`johnzon-jsonp-strict` module, which makes any use of `/-` other than *add* fail.
-Since Johnzon 2.0.x that module no longer exists because `johnzon-core` is JSON-P
-compliant by default.
+```java
+var titles = Json.createArrayBuilder().add("Dune").build();
+var updated = Json.createPointer("/-").add(titles, Json.createValue("Solaris"));
+// ["Dune","Solaris"]
+```
 
-You can also customize the behavior yourself by implementing a `JsonPointerFactory` and
-giving it a higher-priority ordinal.
+Johnzon 1.x also accepted `/-` for operations on the last element unless you
+installed `johnzon-jsonp-strict`. Since 2.0, Core enforces the JSON-P rules
+and the separate strict module is no longer available.

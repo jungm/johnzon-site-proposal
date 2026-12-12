@@ -21,7 +21,7 @@ disableKinds = ["taxonomy", "term", "rss"]
 
 [params]
   version = "2.2.0"
-  legacyVersion = "1.3.0"
+  legacyVersion = "1.3.1"
   jsonp = "JSON-P 2.1"
   jsonb = "JSON-B 3.0"
   github = "https://github.com/apache/johnzon"
@@ -40,7 +40,7 @@ disableKinds = ["taxonomy", "term", "rss"]
 
 [menus]
   [[menus.main]]
-    name = "Docs"
+    name = "Documentation"
     url = "/docs/"
     weight = 10
   [[menus.main]]

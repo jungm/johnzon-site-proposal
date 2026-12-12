@@ -17,26 +17,18 @@
   under the License.
 */}}
 <header class="site-header">
-  <nav class="site-nav" aria-label="Main">
+  <nav class="site-nav container" aria-label="Main">
     <a class="brand" href="{{ site.Home.RelPermalink }}">
-      <img src="{{ "img/johnzon_logo.png" | relURL }}" alt="Apache Johnzon" width="367" height="233">
+      <img src="{{ "img/feather.svg" | relURL }}" width="27" height="42" alt="">
+      Apache Johnzon
     </a>
-    <ul class="nav-links">
-      {{ $current := . }}
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">{{ partial "icon.html" "menu" }}</button>
+    <ul class="nav-links" id="nav-links">
       {{ range site.Menus.main }}
-      {{ $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) (hasPrefix $current.RelPermalink .URL) }}
-      <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{ $href := .URL }}
+      <li><a href="{{ $href }}"{{ if hasPrefix $.RelPermalink $href }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
       {{ end }}
-      <li><a href="{{ site.Params.github }}">GitHub</a></li>
+      <li><a href="{{ site.Params.github }}">{{ partial "icon.html" "github" }}GitHub{{ partial "icon.html" "external" }}</a></li>
     </ul>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">Menu</button>
   </nav>
-  <div class="mobile-nav" id="mobile-nav" hidden>
-    <ul>
-      {{ range site.Menus.main }}
-      <li><a href="{{ .URL }}">{{ .Name }}</a></li>
-      {{ end }}
-      <li><a href="{{ site.Params.github }}">GitHub</a></li>
-    </ul>
-  </div>
 </header>

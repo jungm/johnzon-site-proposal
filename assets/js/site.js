@@ -16,35 +16,59 @@
   specific language governing permissions and limitations
   under the License.
 */
-// Copy buttons: write the snippet to the clipboard and confirm inline.
-document.querySelectorAll('.copy-btn').forEach(function (btn) {
-  var label = btn.textContent;
-  var reset = function () {
-    setTimeout(function () {
-      btn.textContent = label;
-      btn.classList.remove('done', 'fail');
-    }, 1800);
-  };
-  btn.addEventListener('click', function () {
-    navigator.clipboard.writeText(btn.dataset.copy).then(function () {
-      btn.textContent = 'Copied';
-      btn.classList.add('done');
-      reset();
-    }, function () {
-      btn.textContent = 'Copy blocked, select the text manually';
-      btn.classList.add('fail');
-      reset();
-    });
+document.querySelectorAll('.copy-btn').forEach(button => {
+  const label = button.querySelector('span');
+  const original = label.textContent;
+  let timeout;
+  button.addEventListener('click', async () => {
+    const source = button.closest('.artifact-line, .codebox, .examples');
+    const code = (source.querySelector('[data-api]:not([hidden])') || source).querySelector('code');
+    clearTimeout(timeout);
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy || code.textContent.trimEnd());
+      label.textContent = 'Copied';
+      button.classList.add('done');
+    } catch {
+      // Keep the full Maven snippet available even when clipboard access is blocked.
+      if (button.dataset.copy) code.textContent = button.dataset.copy;
+      window.getSelection().selectAllChildren(code);
+      label.textContent = 'Selected';
+    }
+    timeout = setTimeout(() => {
+      label.textContent = original;
+      button.classList.remove('done');
+    }, 2000);
   });
 });
 
-// Mobile navigation toggle.
-var toggle = document.querySelector('.nav-toggle');
-if (toggle) {
-  toggle.addEventListener('click', function () {
-    var nav = document.getElementById('mobile-nav');
-    var open = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!open));
-    nav.hidden = open;
+document.querySelectorAll('.setup').forEach(setup => {
+  const formats = setup.querySelectorAll('[data-format]');
+  function update(format) {
+    const api = setup.querySelector('input:checked').value;
+    formats.forEach(button => button.setAttribute('aria-pressed', button.dataset.format === format));
+    setup.querySelectorAll('[data-api]').forEach(panel => {
+      panel.hidden = panel.dataset.api !== api || panel.dataset.language !== format;
+    });
+  }
+  formats.forEach(button => button.addEventListener('click', () => update(button.dataset.format)));
+  function refresh() {
+    update(setup.querySelector('[aria-pressed=true]').dataset.format);
+  }
+  setup.addEventListener('change', refresh);
+  refresh();
+});
+
+document.querySelectorAll('.nav-toggle, .docs-toggle').forEach(toggle => {
+  const open = () => toggle.getAttribute('aria-expanded') === 'true';
+  const nav = toggle.closest('nav');
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', !open()));
+  nav.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && open()) {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
   });
-}
+  document.addEventListener('click', event => {
+    if (open() && !nav.contains(event.target)) toggle.setAttribute('aria-expanded', 'false');
+  });
+});

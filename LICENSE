@@ -210,16 +210,9 @@ separate copyright notices and license terms. Your use of these
 subcomponents is subject to the terms and conditions of the following
 licenses.
 
-For the JetBrains Mono font (static/fonts/jetbrains-mono-*.woff2),
+For the Open Sans font (static/fonts/open-sans-*.woff2),
 distributed in binary form only:
-    Copyright 2020 The JetBrains Mono Project Authors
-    (https://github.com/JetBrains/JetBrainsMono)
+    Copyright 2020 The Open Sans Project Authors
+    (https://github.com/googlefonts/opensans)
     SIL Open Font License, Version 1.1
-    See licenses/LICENSE-jetbrains-mono.txt
-
-For the Literata font (static/fonts/literata-*.woff2),
-distributed in binary form only:
-    Copyright 2017 The Literata Project Authors
-    (https://github.com/googlefonts/literata)
-    SIL Open Font License, Version 1.1
-    See licenses/LICENSE-literata.txt
+    See static/fonts/OFL.txt

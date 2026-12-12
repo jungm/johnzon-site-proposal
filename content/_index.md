@@ -1,6 +1,6 @@
 ---
 title: Apache Johnzon
-description: "Apache Johnzon implements the Jakarta JSON Processing (JSON-P 2.1) and JSON Binding (JSON-B 3.0) specifications: streaming parser, object mapper, JAX-RS providers and WebSocket integration."
+description: "Apache Johnzon implements Jakarta JSON Processing (JSON-P 2.1) and JSON Binding (JSON-B 3.0) for Java."
 ---
 <!--
   Licensed to the Apache Software Foundation (ASF) under one

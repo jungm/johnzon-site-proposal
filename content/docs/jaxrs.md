@@ -3,7 +3,7 @@ title: JAX-RS
 short: jaxrs
 weight: 40
 artifact: johnzon-jaxrs
-description: "JAX-RS providers (MessageBodyReader/Writer) for JSON, used by Apache TomEE as its default JSON provider."
+description: "Read request bodies and write JSON responses in REST services."
 ---
 <!--
   Licensed to the Apache Software Foundation (ASF) under one
@@ -24,49 +24,47 @@ description: "JAX-RS providers (MessageBodyReader/Writer) for JSON, used by Apac
   under the License.
 -->
 
-`johnzon-jaxrs` provides JAX-RS providers with the underlying `MessageBodyReader`s and
-`MessageBodyWriter`s:
+A JAX-RS provider reads a request body into a Java value and writes the response
+as JSON. Choose a provider from `org.apache.johnzon.jaxrs` based on your resource
+method’s parameter and return types.
 
-- `org.apache.johnzon.jaxrs.[Wildcard]JohnzonProvider`: maps objects to JSON and back with the [Johnzon mapper](/docs/mapper/)
-- `org.apache.johnzon.jaxrs.[Wildcard]ConfigurableJohnzonProvider`: the same, plus setters to ease configuration in most servers and containers
-- `org.apache.johnzon.jaxrs.[Wildcard]JsrProvider`: works with `JsrArray`, `JsrObject` and more generally `JsonStructure`
+| Provider | Use for |
+|----------|---------|
+| `JsrProvider` | JSON-P values such as `JsonObject`, `JsonArray` and other `JsonStructure` types. |
+| `JohnzonProvider` | Java objects handled by the [Johnzon Mapper](/docs/mapper/). |
+| `ConfigurableJohnzonProvider` | The same mapping with setters for configuring `MapperBuilder` options in a container. |
 
-The `Wildcard` variants support `*/json`, `*/*+json`, `*/x-json`, `*/javascript` and
-`*/x-javascript` instead of only `application/json`. This makes it easier to mix JSON
-with other media types in the same resource (`text/plain`, XML, …), since some JAX-RS
-API versions match as a true wildcard type whatever the subtype is.
+For JSON-B, use [JsonbJaxrsProvider](/docs/jsonb/#jax-rs-provider) from
+`johnzon-jsonb`.
 
-`ConfigurableJohnzonProvider` exposes most of the `MapperBuilder` configuration as
-setters, so any IoC container can configure the provider, including containers not based
-on a programming language.
+The three providers in the table handle `application/json`. For other media types,
+register the corresponding `Wildcard` class, such as `WildcardJsrProvider`. These
+variants accept `*/json`, `*/*+json`, `*/x-json`, `*/javascript` and
+`*/x-javascript`.
 
-> When used with `johnzon-core`, these providers do **not** throw `NoContentException`
-> on an empty incoming stream (except `JsrProvider`) to limit breaking changes.
-
-A JSON-B based provider, `JsonbJaxrsProvider`, ships with the
-[JSON-B module](/docs/jsonb/).
+To make `JsrProvider` throw `NoContentException` on an empty request body, set
+the system property `johnzon.jaxrs.jsr.throwNoContentExceptionOnEmptyStreams` to
+`true`.
 
 ## TomEE configuration
 
-TomEE 7.x and later use Johnzon as their default JAX-RS provider. To customize the
-provider, first declare it in `WEB-INF/openejb-jar.xml`:
+Apache TomEE uses Johnzon as its default JSON provider. To configure a custom
+provider, list it by service ID in `WEB-INF/openejb-jar.xml`.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <openejb-jar>
   <pojo-deployment class-name="jaxrs-application">
     <properties>
-      # optional but requires to skip scanned providers if set to true
+      # Use only the providers listed below
       cxf.jaxrs.skip-provider-scanning = true
-      # list of providers we want
       cxf.jaxrs.providers = johnzon,org.apache.openejb.server.cxf.rs.EJBAccessExceptionMapper
     </properties>
   </pojo-deployment>
 </openejb-jar>
 ```
 
-Then define the `johnzon` service instantiating the provider in
-`WEB-INF/resources.xml`:
+Define the matching `johnzon` service in `WEB-INF/resources.xml`.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -76,7 +74,7 @@ Then define the `johnzon` service instantiating the provider in
     maxSize = 1048576
     bufferSize = 1048576
 
-    # ordered attributes
+    # Reference the order service below
     attributeOrder = $order
 
     # Additional types to ignore
@@ -88,5 +86,5 @@ Then define the `johnzon` service instantiating the provider in
 </resources>
 ```
 
-The service id `johnzon` matches the name referenced in `openejb-jar.xml`; other
-instances can be referenced with `$id` for services and `@id` for resources.
+Replace `com.company.MyAttributeSorter` with your own comparator class. Use
+`$id` to refer to another service and `@id` to refer to a resource.

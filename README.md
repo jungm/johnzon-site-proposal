@@ -23,7 +23,7 @@ Source of the [johnzon.apache.org](https://johnzon.apache.org/) website, built w
 
 ## Editing content
 
-All pages are Markdown under `content/`:
+Edit page content in `content/` and the homepage in `layouts/home.html`.
 
 | Path | Page |
 |------|------|
@@ -32,11 +32,14 @@ All pages are Markdown under `content/`:
 | `content/community.md` | Mailing lists, issues, source |
 | `content/security.md` | Vulnerability reporting |
 
-The current release version shown across the site (hero, quickstart, copy buttons) is a
-single value: `params.version` in `hugo.toml`. Bump it there on release.
+Set `params.version` and `params.legacyVersion` in `hugo.toml` for current and
+maintenance releases. The download tables, code examples and copy buttons read
+these values at build time.
 
-The home page layout is `layouts/home.html`; shared chrome lives in
-`layouts/_partials/` and design tokens in `assets/css/main.css`.
+The homepage and getting started guide share the API selector and snippets in
+`layouts/_partials/selector.html` and `layouts/_partials/examples.html`.
+The module list uses the descriptions and weights in the documentation front matter.
+See [DESIGN.md](DESIGN.md) for layout and writing conventions.
 
 ## Building
 
@@ -45,7 +48,7 @@ hugo server    # live preview at http://localhost:1313/
 hugo build     # static output in public/
 ```
 
-Any recent Hugo (standard edition) works; no other toolchain is required.
+The GitHub Pages build uses Hugo 0.154.5. The standard edition is sufficient.
 
 ## Javadoc
 
@@ -61,7 +64,5 @@ publishing so `/apidocs/` is part of the output.
 ## Licensing
 
 The site itself is licensed under the Apache License, Version 2.0 (see `LICENSE`).
-The bundled JetBrains Mono and Literata webfonts are distributed in binary form
-under the SIL Open Font License 1.1, a Category B license under the
-[ASF third-party license policy](https://www.apache.org/legal/resolved.html);
-their license texts are in `licenses/`.
+The site serves Open Sans locally. Its [SIL Open Font License](static/fonts/OFL.txt)
+is distributed alongside the font files.

@@ -1,6 +1,6 @@
 ---
 title: Security
-description: "How to report security vulnerabilities in Apache Johnzon, and hardening notes."
+description: "Report a potential vulnerability privately or find published Johnzon advisories."
 ---
 <!--
   Licensed to the Apache Software Foundation (ASF) under one
@@ -21,43 +21,30 @@ description: "How to report security vulnerabilities in Apache Johnzon, and hard
   under the License.
 -->
 
-The Apache Software Foundation takes an active stance in eliminating security problems
-and denial-of-service attacks against Apache projects.
-
 ## Reporting a vulnerability
 
-Report undisclosed security vulnerabilities to the private security mailing list
-**first**, before disclosing them in a public forum:
+Send a private email to [security@apache.org](mailto:security@apache.org).
+Use plain text and send a separate message for each issue. Include the affected
+Johnzon version and the steps to reproduce the problem. Keep details off public
+trackers and mailing lists while the [Apache Security Team](https://www.apache.org/security/)
+reviews your report.
 
-**security (at) apache (dot) org**. See the
-[ASF security process](https://www.apache.org/security/).
-
-The security list is only for reporting undisclosed vulnerabilities and coordinating
-their fixes. Regular bug reports belong in the
-[issue tracker](https://issues.apache.org/jira/browse/JOHNZON); anything else sent to
-the security address will be ignored.
-
-Questions about configuring Johnzon securely, whether a vulnerability applies to your
-application, details on a published vulnerability, or the availability of patches
-belong on the [mailing list](/community/).
+For published issues, check the [Johnzon security advisories](https://security.apache.org/projects/johnzon/).
+Ask about patches or configuration on the [developer mailing list](/community/).
+Report other bugs in [Jira](https://issues.apache.org/jira/browse/JOHNZON).
 
 ## Hardening notes
 
 ### BigInteger and BigDecimal
 
-JSON-P and JSON-B expose APIs using `BigDecimal` and `BigInteger`. The bridge between
-the two, `BigDecimal#toBigInteger`, is slow in Java when used without care or scale
-validation.
-
-Johnzon runs sanity checks on these values, but past a certain point we recommend
-staying away from those APIs for very large numbers: handle them as `String` and parse
-them yourself, applying the scale validation only you know is functionally correct
-before instantiation. If you don't need arbitrarily large types, prefer plain
-primitives or their wrappers.
+Converting a `BigDecimal` with an extreme scale to a `BigInteger` can consume
+substantial CPU time. Limit the range and scale of numbers you accept. If you
+need to validate very large values before conversion, read them as strings first.
+Use a bounded numeric type such as `long` when it covers the range you need.
 
 ### Deserializing java.lang.Class
 
-The mapper's `ClassConverter` is deliberately not registered by default because reading a
-`java.lang.Class` from a document lets the document choose which class gets loaded. See
-[the mapper documentation](/docs/mapper/#mapping-javalangclass) for the explicit
-allow-list registration it requires.
+A class name in untrusted JSON could determine which class the application loads.
+Johnzon leaves `ClassConverter` disabled by default. If you enable it, restrict
+the [allowed class names](/docs/mapper/#mapping-javalangclass) to the ones your
+application needs.

@@ -2,7 +2,7 @@
 title: Extras
 short: extras
 weight: 60
-description: "JSON Schema validation, JSON Logic, JSON-B extensions and OSGi integration."
+description: "Validate JSON against a schema, evaluate JSON Logic and configure OSGi."
 ---
 <!--
   Licensed to the Apache Software Foundation (ASF) under one
@@ -23,7 +23,7 @@ description: "JSON Schema validation, JSON Logic, JSON-B extensions and OSGi int
   under the License.
 -->
 
-Beyond the main modules, Johnzon ships a set of smaller, focused artifacts.
+The following modules are available separately from Maven Central.
 
 ## JSON Schema
 
@@ -35,25 +35,19 @@ Beyond the main modules, Johnzon ships a set of smaller, focused artifacts.
 </dependency>
 ```
 
-Validates an instance against a [JSON Schema](https://json-schema.org/):
+Create a validator from a [JSON Schema](https://json-schema.org/) and reuse
+it for documents that follow the same schema.
 
 ```java
-// long live instances (@ApplicationScoped/@Singleton)
-JsonObject schema = getJsonSchema();
-JsonSchemaValidatorFactory factory = new JsonSchemaValidatorFactory();
-JsonSchemaValidator validator = factory.newInstance(schema);
-
-// runtime starts here
-JsonObject objectToValidate = getObject();
-ValidationResult result = validator.apply(objectToValidate);
-// result.isSuccess(), result.getErrors(), ...
-
-// end of runtime
-validator.close();
-factory.close();
+var schema = Json.createObjectBuilder().add("type", "object").build();
+try (var factory = new JsonSchemaValidatorFactory();
+     var validator = factory.newInstance(schema)) {
+    ValidationResult result = validator.apply(JsonValue.EMPTY_JSON_ARRAY);
+    System.out.println(result.getErrors());
+}
 ```
 
-Known limitations (contributions welcome): no references in the schema; no
+This validator does not support schema references,
 `dependencies`, `propertyNames`, `if`/`then`/`else`, `allOf`/`anyOf`/`oneOf`/`not`, or
 `format` validations.
 
@@ -72,34 +66,27 @@ Known limitations (contributions welcome): no references in the schema; no
 </dependency>
 ```
 
-Executes any [JSON Logic](https://jsonlogic.com/) expression:
+Pass a [JSON Logic](https://jsonlogic.com/) expression and its input to
+`JohnzonJsonLogic.apply`. This example adds two numbers.
 
 ```java
-final JohnzonJsonLogic jsonLogic = new JohnzonJsonLogic();
-final JsonValue result = jsonLogic.apply(
-        builderFactory.createObjectBuilder()
-                .add("merge", builderFactory.createArrayBuilder()
-                        .add(builderFactory.createArrayBuilder()
-                                .add(1)
-                                .add(2))
-                        .add(3)
-                        .add("4"))
-                .build(),
-        JsonValue.EMPTY_JSON_ARRAY);
+var logic = new JohnzonJsonLogic();
+var expression = Json.createObjectBuilder()
+        .add("+", Json.createArrayBuilder().add(2).add(3))
+        .build();
+JsonValue result = logic.apply(expression, JsonValue.EMPTY_JSON_ARRAY);
 ```
 
-All default operators are supported except `log`, so you can pick the logger
-implementation and name you want. Registering a custom operator:
+Johnzon adds `jsonpatch`, `jsonmergediff` and `jsonmergepatch` to the standard
+operators. Register `log` yourself so it uses your application’s logger.
 
 ```java
-final JohnzonJsonLogic jsonLogic = new JohnzonJsonLogic();
-jsonLogic.registerOperator(
-  "log",
-  (logic, config, args) -> log.info(String.valueOf(logic.apply(config, args))));
+logic.registerOperator("log", (engine, config, params) -> {
+    var value = engine.apply(config, params);
+    log.info(value.toString());
+    return value;
+});
 ```
-
-The standard operator set is enriched with the JSON-P `jsonpatch`, JSON merge diff and
-JSON merge patch operators.
 
 ## JSON-B Extras
 
@@ -111,11 +98,9 @@ JSON merge patch operators.
 </dependency>
 ```
 
-Extensions to [JSON-B](/docs/jsonb/). The polymorphism extension predates the standard
-one. **Use JSON-B 3 polymorphism instead** unless you depend on the JSON format this
-extension generates.
-
-For deserialization, list the potential children on the root class:
+Use standard [JSON-B 3.0](/docs/jsonb/) polymorphism for new applications.
+If you need to preserve the JSON format used by Johnzon’s earlier extension,
+list the allowed subclasses on the root class.
 
 ```java
 @Polymorphic.JsonChildren({
@@ -127,7 +112,7 @@ public abstract class Root {
 }
 ```
 
-Bind an id on each child (without one, the simple name is used):
+Give each subclass an ID. The default is its simple class name.
 
 ```java
 @Polymorphic.JsonId("first")
@@ -136,7 +121,7 @@ public class Child1 extends Root {
 }
 ```
 
-Then bind the serializer/deserializer on fields using the polymorphic type:
+Annotate each field that uses the root type, including collections.
 
 ```java
 public class Wrapper {
@@ -150,46 +135,38 @@ public class Wrapper {
 }
 ```
 
-The polymorphic serializer/deserializer must be bound through annotations, not through
-`JsonbConfig.withSerializers`/`withDeserializers`.
+Register these serializers and deserializers through annotations.
+`JsonbConfig.withSerializers` and `withDeserializers` do not support this extension.
 
 ## OSGi JAX-RS Whiteboard
 
-Johnzon artifacts are OSGi bundles to begin with. `johnzon-osgi` adds integration with
-the [OSGi JAX-RS Whiteboard](https://osgi.org/specification/osgi.cmpn/7.0.0/service.jaxrs.html)
-and [OSGi CDI Integration](https://osgi.org/specification/osgi.enterprise/7.0.0/service.cdi.html)
-specifications: `MessageBodyWriter`/`MessageBodyReader` extensions for
-`application/json` (by default) to whiteboard JAX-RS applications.
+Use `johnzon-osgi` to register JSON-B readers and writers with
+[OSGi JAX-RS Whiteboard](https://osgi.org/specification/osgi.cmpn/7.0.0/service.jaxrs.html)
+applications. They handle `application/json` by default. Configure them in
+Configuration Admin under PID `org.apache.johnzon.jaxrs.jsonb`.
 
-Configuration goes through Configuration Admin with the pid
-`org.apache.johnzon.jaxrs.jsonb`:
-
-| Property | Synopsis | Type | Default |
+| Property | Effect | Type | Default |
 |----------|----------|------|---------|
 | `ignores` | Fully qualified class names to ignore | String[] | empty |
-| `osgi.jaxrs.application.select` | Filter matching the extension to whiteboard applications | String | `(!(johnzon.jsonb=false))`, which binds to all applications unless the application is configured with `johnzon.jsonb=false` |
+| `osgi.jaxrs.application.select` | Select applications unless they set `johnzon.jsonb=false` | String | `(!(johnzon.jsonb=false))` |
 | `osgi.jaxrs.media.type` | Media types handled | String[] | `application/json` |
-| `throw.no.content.exception.on.empty.streams` | | boolean | `false` |
-| `fail.on.unknown.properties` | | boolean | `false` |
-| `use.js.range` | | boolean | `false` |
-| `other.properties` | | String | empty |
-| `ijson` | | boolean | `false` |
-| `encoding` | | String | empty |
-| `binary.datastrategy` | | String | empty |
-| `property.naming.strategy` | | String | empty |
-| `property.order.strategy` | | String | empty |
-| `null.values` | | boolean | `false` |
-| `pretty` | | boolean | `false` |
-| `fail.on.missing.creator.values` | | boolean | `false` |
-| `polymorphic.serialization.predicate` | | String | empty |
-| `polymorphic.deserialization.predicate` | | String | empty |
-| `polymorphic.discriminator` | | String | empty |
+| `throw.no.content.exception.on.empty.streams` | Throw `NoContentException` for empty input | boolean | `false` |
+| `fail.on.unknown.properties` | Reject unknown JSON properties | boolean | `false` |
+| `use.js.range` | Use JavaScript’s safe integer range | boolean | `false` |
+| `other.properties` | Additional Java properties | String | empty |
+| `ijson` | Enable strict I-JSON handling | boolean | `false` |
+| `encoding` | Character encoding | String | empty |
+| `binary.datastrategy` | Binary data encoding strategy | String | empty |
+| `property.naming.strategy` | Map Java property names to JSON keys | String | empty |
+| `property.order.strategy` | Set the output order of properties | String | empty |
+| `null.values` | Include null values | boolean | `false` |
+| `pretty` | Indent JSON output | boolean | `false` |
+| `fail.on.missing.creator.values` | Reject missing creator arguments | boolean | `false` |
+| `polymorphic.serialization.predicate` | Classes for polymorphic serialization | String | empty |
+| `polymorphic.deserialization.predicate` | Classes for polymorphic deserialization | String | empty |
+| `polymorphic.discriminator` | JSON property that identifies the type | String | empty |
 
-Since JSON-B integrates with CDI for caching, the module also provides a
-`jakarta.enterprise.inject.spi.Extension` service with the service property
-`osgi.cdi.extension` = `JavaJSONB` for the OSGi CDI Integration specification.
-
-Apache Aries CDI (the OSGi CDI Integration reference implementation) supports implicit
-extensions, meaning extensions a CDI bundle does not have to require explicitly. The Johnzon
-JSON-B CDI extension is such an extension (`aries.cdi.extension.mode=implicit`), so when
-running in Aries CDI it does not need to be required.
+For [OSGi CDI Integration](https://osgi.org/specification/osgi.enterprise/7.0.0/service.cdi.html),
+the module registers a `jakarta.enterprise.inject.spi.Extension` service with
+`osgi.cdi.extension=JavaJSONB`. Apache Aries CDI loads this extension automatically
+because it declares `aries.cdi.extension.mode=implicit`.
