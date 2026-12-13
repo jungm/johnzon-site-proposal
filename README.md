@@ -22,8 +22,8 @@ Both previews build the `johnzon-site` module in the Johnzon repository.
 
 | Preview | Source |
 | --- | --- |
-| [AsciidoctorJ and FreeMarker](https://jungm.github.io/johnzon-site-proposal/java/) | [feature/asciidoctor-site](https://github.com/jungm/johnzon/tree/feature/asciidoctor-site/johnzon-site) |
-| [JBake](https://jungm.github.io/johnzon-site-proposal/) | [feature/jbake-site](https://github.com/jungm/johnzon/tree/feature/jbake-site/johnzon-site) |
+| [Proposed Johnzon website (AsciidoctorJ and FreeMarker)](https://jungm.github.io/johnzon-site-proposal/java/) | [feature/johnzon-website](https://github.com/jungm/johnzon/tree/feature/johnzon-website/johnzon-site) |
+| [Earlier JBake prototype](https://jungm.github.io/johnzon-site-proposal/) | [feature/jbake-site](https://github.com/jungm/johnzon/tree/feature/jbake-site/johnzon-site) |
 
 After pushing either branch, run **Preview Johnzon site on GitHub Pages**
 from this repository's Actions tab. A push to `main` here also refreshes

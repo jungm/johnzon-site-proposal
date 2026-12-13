@@ -51,7 +51,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: jungm/johnzon
-          ref: feature/asciidoctor-site
+          ref: feature/johnzon-website
           path: simple
           persist-credentials: false
 
@@ -71,7 +71,7 @@ jobs:
         env:
           SITE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
-          mvn -B -ntp -pl johnzon-site -am -DskipTests clean verify \
+          mvn -B -ntp -Pwebsite -pl johnzon-site -am clean verify \
             "-Dsite.path=${SITE_PATH}/java/" -Dsite.javadoc=/apidocs/index.html
           cat johnzon-site/target/releases.properties >> "$GITHUB_OUTPUT"
 
@@ -84,9 +84,9 @@ jobs:
           mvn -B -ntp -pl johnzon-site -am -DskipTests clean verify \
             "-Dsite.path=${SITE_PATH}/" -Dsite.javadoc=/apidocs/index.html
 
-      - name: Compare previews
+      - name: Verify release versions and record preview commits
         run: |
-          diff -u johnzon/johnzon-site/target/sections.tsv simple/johnzon-site/target/sections.tsv
+          diff -u johnzon/johnzon-site/target/releases.properties simple/johnzon-site/target/releases.properties
           cat simple/johnzon-site/target/releases.properties >> "$GITHUB_STEP_SUMMARY"
           echo "JBake · jungm/johnzon@$(git -C johnzon rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
           echo "AsciidoctorJ · jungm/johnzon@$(git -C simple rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
